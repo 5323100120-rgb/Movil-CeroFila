@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.FolioPage" Title="Folio y QR" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20,22" Spacing="17">
+      <Button Text="‹  Volver a mis citas" Style="{StaticResource GhostButton}" Clicked="OpenAppointments" HorizontalOptions="Start"/>
+      <VerticalStackLayout Spacing="4">
+        <Label Text="PANEL DEL PACIENTE" Style="{StaticResource Eyebrow}"/>
+        <Label Text="Consultar folio y QR" Style="{StaticResource BigTitle}"/>
+        <Label Text="Muestra el folio asociado a tu cita. Solo se consultan citas de tu cuenta."
+               Style="{StaticResource SubText}"/>
+      </VerticalStackLayout>
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 18" Padding="18">
+        <VerticalStackLayout Spacing="10">
+          <Label Text="Número de folio" Style="{StaticResource FieldLabel}"/>
+          <Entry x:Name="FolioEntry" Placeholder="Ej. FC-82D6C0D9" MaxLength="40" />
+          <Button x:Name="SearchButton" Text="Consultar folio" Clicked="SearchClicked"/>
+          <Label Text="También puedes seleccionar uno de tus folios registrados." Style="{StaticResource SubText}"/>
+          <Picker x:Name="FolioPicker" Title="Elegir una de mis citas" SelectedIndexChanged="FolioPickerChanged" />
+        </VerticalStackLayout>
+      </Border>
+      <Border x:Name="FolioCard" BackgroundColor="White" Stroke="{StaticResource Line}"
+              StrokeShape="RoundRectangle 21" Padding="20" IsVisible="False">
+        <VerticalStackLayout Spacing="12" HorizontalOptions="Fill">
+          <Label Text="FOLIO DE TU CITA" Style="{StaticResource Eyebrow}" HorizontalTextAlignment="Center"/>
+          <Label x:Name="CodeLabel" Text="FC-XXXXXXXX" FontAttributes="Bold" FontSize="31"
+                 HorizontalTextAlignment="Center" CharacterSpacing="1"/>
+          <Border BackgroundColor="#FAFCFD" Stroke="{StaticResource Line}"
+                  StrokeShape="RoundRectangle 16" Padding="13" HorizontalOptions="Center">
+            <Image x:Name="QrImage" HeightRequest="230" WidthRequest="230" Aspect="AspectFit"/>
+          </Border>
+          <Label x:Name="StatusLabel" Text="Agendada" FontSize="17" FontAttributes="Bold"
+                 TextColor="{StaticResource Teal}" HorizontalTextAlignment="Center"/>
+          <Label x:Name="BranchLabel" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+          <Label x:Name="DateLabel" Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
+          <Label Text="El QR contiene únicamente el folio. El personal debe confirmar la cita en el sistema."
+                 Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
+          <Button x:Name="DownloadButton" Text="Descargar QR y folio (PNG)" Clicked="DownloadClicked"/>
+          <HorizontalStackLayout x:Name="DownloadProgress" IsVisible="False" HorizontalOptions="Center" Spacing="10">
+            <ActivityIndicator x:Name="DownloadSpinner" Color="{StaticResource Teal}" WidthRequest="26" HeightRequest="26"/>
+            <Label Text="Preparando comprobante…" VerticalOptions="Center" Style="{StaticResource SubText}"/>
+          </HorizontalStackLayout>
+          <Label x:Name="CancelledWarning" Text="Esta cita está cancelada. El QR no representa una cita vigente."
+                 TextColor="{StaticResource Danger}" HorizontalTextAlignment="Center" IsVisible="False" />
+        </VerticalStackLayout>
+      </Border>
+      <Label x:Name="EmptyLabel" Text="Agenda una cita para consultar su QR."
+             Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
+
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

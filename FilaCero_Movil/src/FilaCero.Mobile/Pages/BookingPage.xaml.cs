@@ -1,0 +1,157 @@
+using FilaCero.Mobile.Services;
+using Microsoft.Maui.Controls.Shapes;
+
+namespace FilaCero.Mobile.Pages;
+
+// Formulario independiente de reserva.
+public partial class BookingPage : ContentPage
+{
+    private readonly AppState _state;
+    private readonly FilaCeroApi _api;
+    private string? _branchId;
+    private string? _selectedTime;
+    private List<string> _slots = [];
+    private bool _settingBranch;
+    private bool _loadingSlots;
+    private int _slotRequestVersion;
+
+    public BookingPage(AppState state, FilaCeroApi api)
+    {
+        InitializeComponent();
+        _state = state;
+        _api = api;
+        _settingBranch = true;
+        BookingDate.MinimumDate = DateTime.Today;
+        BookingDate.MaximumDate = DateTime.Today.AddDays(60);
+        BookingDate.Date = DateTime.Today;
+        _settingBranch = false;
+        _state.Changed += (_, _) => Draw();
+        Draw();
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _state.InitializeAsync();
+        try
+        {
+            await _state.RefreshAsync(_api);
+            if (_state.IsAuthenticated)
+                await LoadSlotsAsync();
+        }
+        catch (Exception ex) { _state.SetNotice(ex.Message); }
+    }
+
+    private void Draw()
+    {
+        PatientContent.IsVisible = _state.IsAuthenticated;
+        if (!PatientContent.IsVisible) return;
+
+        _settingBranch = true;
+        var previous = _branchId;
+        BranchPicker.ItemsSource = _state.Branches.Select(b => b.Nombre).ToList();
+        var index = _state.Branches.FindIndex(b => b.Id == previous);
+        if (index < 0 && _state.Branches.Count > 0) index = 0;
+        BranchPicker.SelectedIndex = index;
+        _branchId = index >= 0 ? _state.Branches[index].Id : null;
+        _settingBranch = false;
+        BranchDescription.Text = index >= 0
+            ? $"{_state.Branches[index].Ubicacion}  ·  {_state.Branches[index].Descripcion}"
+            : "Todavía no hay sucursales activas en la base de datos.";
+        RenderSlots();
+    }
+
+    private void RenderSlots()
+    {
+        SlotsContainer.Children.Clear();
+        if (_loadingSlots) SlotsInfo.Text = "Consultando disponibilidad real...";
+        else SlotsInfo.Text = _slots.Count == 0 ? "No hay horarios disponibles para esa fecha." :
+            $"{_slots.Count} horario(s) disponibles · Selecciona uno";
+        foreach (var slot in _slots)
+        {
+            var isSelected = slot == _selectedTime;
+            var button = new Button
+            {
+                Text = slot.Length >= 5 ? slot[..5] : slot,
+                FontSize = 12, HeightRequest = 40, WidthRequest = 91,
+                Margin = new Thickness(0, 0, 8, 8),
+                BackgroundColor = isSelected ? Color.FromArgb("#087E87") : Color.FromArgb("#E8F8F7"),
+                TextColor = isSelected ? Colors.White : Color.FromArgb("#087E87")
+            };
+            button.Clicked += (_, _) => { _selectedTime = slot; RenderSlots(); };
+            SlotsContainer.Children.Add(button);
+        }
+        BookButton.IsEnabled = !_loadingSlots && _state.IsAuthenticated &&
+            !string.IsNullOrWhiteSpace(_branchId) && !string.IsNullOrWhiteSpace(_selectedTime);
+    }
+
+    private async void OnBranchChanged(object sender, EventArgs e)
+    {
+        if (_settingBranch || _state is null) return;
+        _branchId = BranchPicker.SelectedIndex >= 0 && BranchPicker.SelectedIndex < _state.Branches.Count
+            ? _state.Branches[BranchPicker.SelectedIndex].Id : null;
+        var selected = _state.Branches.FirstOrDefault(x => x.Id == _branchId);
+        BranchDescription.Text = selected is null ? "Selecciona una sucursal." : selected.Ubicacion;
+        await LoadSlotsAsync();
+    }
+
+    private async void OnDateChanged(object sender, DateChangedEventArgs e) { if (!_settingBranch && _state is not null) await LoadSlotsAsync(); }
+
+    private async Task LoadSlotsAsync()
+    {
+        var version = ++_slotRequestVersion;
+        _slots = [];
+        _selectedTime = null;
+        if (string.IsNullOrWhiteSpace(_branchId)) { RenderSlots(); return; }
+        _loadingSlots = true;
+        RenderSlots();
+        try
+        {
+            var day = BookingDate.Date ?? DateTime.Today;
+            var response = await _api.GetAvailabilityAsync(_branchId, day);
+            if (version == _slotRequestVersion)
+                _slots = response.Horarios ?? [];
+        }
+        catch (Exception ex)
+        {
+            if (version == _slotRequestVersion)
+            {
+                SlotsInfo.Text = ex.Message;
+                _state.SetNotice(ex.Message);
+            }
+        }
+        finally
+        {
+            if (version == _slotRequestVersion)
+            {
+                _loadingSlots = false;
+                RenderSlots();
+            }
+        }
+    }
+
+    private async void BookClicked(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_branchId) || string.IsNullOrWhiteSpace(_selectedTime)) return;
+        BookButton.IsEnabled = false;
+        try
+        {
+            var day = BookingDate.Date ?? DateTime.Today;
+            var booked = await _api.BookAsync(_branchId, day, _selectedTime);
+            await _state.RefreshAppointmentsAsync(_api);
+            _state.SelectAppointment(booked.Id);
+            // Android 13+/iOS: solicitar permiso después de reservar (acción del usuario).
+            await _state.TryEnableRemindersAsync();
+            await DisplayAlert("Cita confirmada", "Tu cita quedó registrada. Ya puedes consultar su folio y código QR.", "Aceptar");
+            await LoadSlotsAsync();
+            (Shell.Current as MainTabsPage)?.GoTo("citas");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("No se pudo reservar", ex.Message, "Aceptar");
+            await LoadSlotsAsync();
+        }
+        finally { RenderSlots(); }
+    }
+
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.TicketPage" Title="Citas" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20,22" Spacing="16">
+      <VerticalStackLayout Spacing="5">
+        <Label Text="PANEL DEL PACIENTE" Style="{StaticResource Eyebrow}"/>
+        <Label Text="Mis citas activas" Style="{StaticResource BigTitle}"/>
+        <Label Text="Consulta y administra tus citas activas."
+               Style="{StaticResource SubText}"/>
+      </VerticalStackLayout>
+      <VerticalStackLayout x:Name="PatientContent" Spacing="16">
+        <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="17">
+          <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+              <VerticalStackLayout Spacing="3">
+                <Label Text="Mis citas" Style="{StaticResource SectionTitle}"/>
+                <Label x:Name="AppointmentsCountLabel" Text="Consulta tus próximas citas." Style="{StaticResource SubText}" />
+              </VerticalStackLayout>
+              <Button Grid.Column="1" Text="Actualizar" Style="{StaticResource OutlineButton}"
+                      HeightRequest="38" Padding="12,0" Clicked="RefreshClicked"/>
+            </Grid>
+            <VerticalStackLayout x:Name="AppointmentsContainer" Spacing="10" />
+          </VerticalStackLayout>
+        </Border>
+      </VerticalStackLayout>
+      <Button Text="Agendar cita" Clicked="OpenBooking"/>
+      <Label Text="Los estados se actualizan desde el sistema."
+             Style="{StaticResource SubText}" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

@@ -1,0 +1,8 @@
+PlatformType=android
+File=Resources\Images\tab_agendar.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources\Images\tab_ajustes.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources\Images\tab_inicio.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources\Images\tab_registro.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources\Images\tab_triaje.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources\Images\tab_turno.svg;Link=;BaseSize=;Resize=;TintColor=;Color=;IsAppIcon=;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=
+File=Resources/AppIcon/appicon.svg;Link=;BaseSize=;Resize=;TintColor=;Color=#152943;IsAppIcon=True;ForegroundScale=;ForegroundFile=;MonochromeFile=;ResizeQuality=

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.TriagePage" Title="Triaje" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20,22" Spacing="17">
+      <VerticalStackLayout Spacing="4">
+        <Label Text="CUESTIONARIO DE SALUD" Style="{StaticResource Eyebrow}"/>
+        <Label Text="Pre-triaje" Style="{StaticResource BigTitle}"/>
+        <Label Text="Asocia tus respuestas a una cita que ya esté agendada."
+               Style="{StaticResource SubText}" />
+      </VerticalStackLayout>
+      <Border BackgroundColor="#FFF4F4" Stroke="#F3D5D9" StrokeShape="RoundRectangle 14" Padding="14">
+        <Label Text="Si presentas síntomas graves, busca atención de urgencias. Este cuestionario no evalúa emergencias ni asigna diagnósticos."
+               TextColor="{StaticResource Danger}" FontSize="12"/>
+      </Border>
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="18">
+        <VerticalStackLayout Spacing="13">
+          <Label Text="Selecciona la cita" Style="{StaticResource FieldLabel}"/>
+          <Picker x:Name="AppointmentPicker" Title="Cita asociada al triaje" SelectedIndexChanged="AppointmentChanged" />
+          <Label x:Name="TriageResult" Text="Agenda una cita primero." Style="{StaticResource SubText}"/>
+          <BoxView HeightRequest="1" Color="{StaticResource Line}"/>
+          <Label Text="Síntomas de alerta" Style="{StaticResource SectionTitle}"/>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Dolor en el pecho" VerticalOptions="Center"/><Switch x:Name="ChestPain" Grid.Column="1"/></Grid>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Dificultad para respirar" VerticalOptions="Center"/><Switch x:Name="Breathing" Grid.Column="1"/></Grid>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Pérdida del conocimiento" VerticalOptions="Center"/><Switch x:Name="Unconscious" Grid.Column="1"/></Grid>
+          <BoxView HeightRequest="1" Color="{StaticResource Line}"/>
+          <Label Text="Síntomas generales" Style="{StaticResource SectionTitle}"/>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Fiebre" VerticalOptions="Center"/><Switch x:Name="Fever" Grid.Column="1"/></Grid>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Dolor intenso" VerticalOptions="Center"/><Switch x:Name="SeverePain" Grid.Column="1"/></Grid>
+          <Grid ColumnDefinitions="*,Auto"><Label Text="Mareo o debilidad" VerticalOptions="Center"/><Switch x:Name="Dizziness" Grid.Column="1"/></Grid>
+          <BoxView HeightRequest="1" Color="{StaticResource Line}"/>
+          <Label Text="Presión arterial (opcional)" Style="{StaticResource FieldLabel}"/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <VerticalStackLayout><Label Text="Sistólica" Style="{StaticResource SubText}"/><Entry x:Name="Systolic" Keyboard="Numeric" MaxLength="3" Placeholder="120"/></VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1"><Label Text="Diastólica" Style="{StaticResource SubText}"/><Entry x:Name="Diastolic" Keyboard="Numeric" MaxLength="3" Placeholder="80"/></VerticalStackLayout>
+          </Grid>
+          <Label Text="Descripción (opcional)" Style="{StaticResource FieldLabel}"/>
+          <Editor x:Name="Description" Placeholder="Describe brevemente tus síntomas..." MaxLength="400" HeightRequest="93" />
+          <Button x:Name="SendButton" Text="Guardar cuestionario" Clicked="SaveClicked"/>
+          <Button Text="Ir a mis citas" Style="{StaticResource GhostButton}" Clicked="OpenAppointments"/>
+        </VerticalStackLayout>
+      </Border>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

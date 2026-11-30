@@ -1,0 +1,2248 @@
+{
+  "deviceId": "N74T7HX8H69TINIR",
+  "packageName": "mx.uts.filacero",
+  "userId": "0",
+  "primaryCpuAbi": "arm64-v8a",
+  "files": {
+    "arm64-v8a/FilaCero.Mobile.dll": {
+      "relativePath": "arm64-v8a/FilaCero.Mobile.dll",
+      "size": 237568,
+      "lastWriteTimeUtcTicks": 639315993644425793
+    },
+    "arm64-v8a/Microsoft.CSharp.dll": {
+      "relativePath": "arm64-v8a/Microsoft.CSharp.dll",
+      "size": 883024,
+      "lastWriteTimeUtcTicks": 639315993644530863
+    },
+    "arm64-v8a/Microsoft.Extensions.Caching.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Caching.Abstractions.dll",
+      "size": 81192,
+      "lastWriteTimeUtcTicks": 639315993644563215
+    },
+    "arm64-v8a/Microsoft.Extensions.Configuration.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Configuration.Abstractions.dll",
+      "size": 38224,
+      "lastWriteTimeUtcTicks": 639315993644583288
+    },
+    "arm64-v8a/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "size": 156968,
+      "lastWriteTimeUtcTicks": 639315993644597852
+    },
+    "arm64-v8a/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "size": 39720,
+      "lastWriteTimeUtcTicks": 639315993644607903
+    },
+    "arm64-v8a/Microsoft.Extensions.FileProviders.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "size": 25424,
+      "lastWriteTimeUtcTicks": 639315993644627893
+    },
+    "arm64-v8a/Microsoft.Extensions.Hosting.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Hosting.Abstractions.dll",
+      "size": 48936,
+      "lastWriteTimeUtcTicks": 639315993644637885
+    },
+    "arm64-v8a/Microsoft.Extensions.Logging.Abstractions.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Logging.Abstractions.dll",
+      "size": 159528,
+      "lastWriteTimeUtcTicks": 639315993644652918
+    },
+    "arm64-v8a/Microsoft.Extensions.Options.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Options.dll",
+      "size": 224080,
+      "lastWriteTimeUtcTicks": 639315993644673005
+    },
+    "arm64-v8a/Microsoft.Extensions.Primitives.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Primitives.dll",
+      "size": 90920,
+      "lastWriteTimeUtcTicks": 639315993644683005
+    },
+    "arm64-v8a/Microsoft.VisualBasic.Core.dll": {
+      "relativePath": "arm64-v8a/Microsoft.VisualBasic.Core.dll",
+      "size": 1337128,
+      "lastWriteTimeUtcTicks": 639315993644713080
+    },
+    "arm64-v8a/Microsoft.VisualBasic.dll": {
+      "relativePath": "arm64-v8a/Microsoft.VisualBasic.dll",
+      "size": 17192,
+      "lastWriteTimeUtcTicks": 639315993644733009
+    },
+    "arm64-v8a/Microsoft.Win32.Primitives.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Win32.Primitives.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993644743012
+    },
+    "arm64-v8a/Microsoft.Win32.Registry.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Win32.Registry.dll",
+      "size": 33576,
+      "lastWriteTimeUtcTicks": 639315993644763843
+    },
+    "arm64-v8a/System.AppContext.dll": {
+      "relativePath": "arm64-v8a/System.AppContext.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993644773837
+    },
+    "arm64-v8a/System.Buffers.dll": {
+      "relativePath": "arm64-v8a/System.Buffers.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993644783841
+    },
+    "arm64-v8a/System.Collections.Concurrent.dll": {
+      "relativePath": "arm64-v8a/System.Collections.Concurrent.dll",
+      "size": 146216,
+      "lastWriteTimeUtcTicks": 639315993644803856
+    },
+    "arm64-v8a/System.Collections.Immutable.dll": {
+      "relativePath": "arm64-v8a/System.Collections.Immutable.dll",
+      "size": 1175848,
+      "lastWriteTimeUtcTicks": 639315993644823859
+    },
+    "arm64-v8a/System.Collections.NonGeneric.dll": {
+      "relativePath": "arm64-v8a/System.Collections.NonGeneric.dll",
+      "size": 103248,
+      "lastWriteTimeUtcTicks": 639315993644833851
+    },
+    "arm64-v8a/System.Collections.Specialized.dll": {
+      "relativePath": "arm64-v8a/System.Collections.Specialized.dll",
+      "size": 104232,
+      "lastWriteTimeUtcTicks": 639315993644853844
+    },
+    "arm64-v8a/System.Collections.dll": {
+      "relativePath": "arm64-v8a/System.Collections.dll",
+      "size": 323880,
+      "lastWriteTimeUtcTicks": 639315993644864237
+    },
+    "arm64-v8a/System.ComponentModel.Annotations.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.Annotations.dll",
+      "size": 264488,
+      "lastWriteTimeUtcTicks": 639315993644884294
+    },
+    "arm64-v8a/System.ComponentModel.DataAnnotations.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.DataAnnotations.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993644904319
+    },
+    "arm64-v8a/System.ComponentModel.EventBasedAsync.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.EventBasedAsync.dll",
+      "size": 38696,
+      "lastWriteTimeUtcTicks": 639315993644914278
+    },
+    "arm64-v8a/System.ComponentModel.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.Primitives.dll",
+      "size": 78632,
+      "lastWriteTimeUtcTicks": 639315993644924275
+    },
+    "arm64-v8a/System.ComponentModel.TypeConverter.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.TypeConverter.dll",
+      "size": 865064,
+      "lastWriteTimeUtcTicks": 639315993644990834
+    },
+    "arm64-v8a/System.ComponentModel.dll": {
+      "relativePath": "arm64-v8a/System.ComponentModel.dll",
+      "size": 17192,
+      "lastWriteTimeUtcTicks": 639315993645010828
+    },
+    "arm64-v8a/System.Configuration.dll": {
+      "relativePath": "arm64-v8a/System.Configuration.dll",
+      "size": 19240,
+      "lastWriteTimeUtcTicks": 639315993645020833
+    },
+    "arm64-v8a/System.Console.dll": {
+      "relativePath": "arm64-v8a/System.Console.dll",
+      "size": 87336,
+      "lastWriteTimeUtcTicks": 639315993645040833
+    },
+    "arm64-v8a/System.Core.dll": {
+      "relativePath": "arm64-v8a/System.Core.dll",
+      "size": 23376,
+      "lastWriteTimeUtcTicks": 639315993645050836
+    },
+    "arm64-v8a/System.Data.Common.dll": {
+      "relativePath": "arm64-v8a/System.Data.Common.dll",
+      "size": 3186000,
+      "lastWriteTimeUtcTicks": 639315993645072208
+    },
+    "arm64-v8a/System.Data.DataSetExtensions.dll": {
+      "relativePath": "arm64-v8a/System.Data.DataSetExtensions.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993645082203
+    },
+    "arm64-v8a/System.Data.dll": {
+      "relativePath": "arm64-v8a/System.Data.dll",
+      "size": 25384,
+      "lastWriteTimeUtcTicks": 639315993645092207
+    },
+    "arm64-v8a/System.Diagnostics.Contracts.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.Contracts.dll",
+      "size": 16208,
+      "lastWriteTimeUtcTicks": 639315993645102208
+    },
+    "arm64-v8a/System.Diagnostics.Debug.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.Debug.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993645116889
+    },
+    "arm64-v8a/System.Diagnostics.DiagnosticSource.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.DiagnosticSource.dll",
+      "size": 569128,
+      "lastWriteTimeUtcTicks": 639315993645136932
+    },
+    "arm64-v8a/System.Diagnostics.FileVersionInfo.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.FileVersionInfo.dll",
+      "size": 45864,
+      "lastWriteTimeUtcTicks": 639315993645152028
+    },
+    "arm64-v8a/System.Diagnostics.Process.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.Process.dll",
+      "size": 451368,
+      "lastWriteTimeUtcTicks": 639315993645172103
+    },
+    "arm64-v8a/System.Diagnostics.StackTrace.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.StackTrace.dll",
+      "size": 29992,
+      "lastWriteTimeUtcTicks": 639315993645182106
+    },
+    "arm64-v8a/System.Diagnostics.TextWriterTraceListener.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.TextWriterTraceListener.dll",
+      "size": 64808,
+      "lastWriteTimeUtcTicks": 639315993645192102
+    },
+    "arm64-v8a/System.Diagnostics.Tools.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.Tools.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993645212103
+    },
+    "arm64-v8a/System.Diagnostics.TraceSource.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.TraceSource.dll",
+      "size": 150824,
+      "lastWriteTimeUtcTicks": 639315993645222109
+    },
+    "arm64-v8a/System.Diagnostics.Tracing.dll": {
+      "relativePath": "arm64-v8a/System.Diagnostics.Tracing.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993645242102
+    },
+    "arm64-v8a/System.Drawing.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.Drawing.Primitives.dll",
+      "size": 126760,
+      "lastWriteTimeUtcTicks": 639315993645252103
+    },
+    "arm64-v8a/System.Drawing.dll": {
+      "relativePath": "arm64-v8a/System.Drawing.dll",
+      "size": 20304,
+      "lastWriteTimeUtcTicks": 639315993645263154
+    },
+    "arm64-v8a/System.Dynamic.Runtime.dll": {
+      "relativePath": "arm64-v8a/System.Dynamic.Runtime.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993645283157
+    },
+    "arm64-v8a/System.Formats.Asn1.dll": {
+      "relativePath": "arm64-v8a/System.Formats.Asn1.dll",
+      "size": 277288,
+      "lastWriteTimeUtcTicks": 639315993645293153
+    },
+    "arm64-v8a/System.Formats.Tar.dll": {
+      "relativePath": "arm64-v8a/System.Formats.Tar.dll",
+      "size": 536872,
+      "lastWriteTimeUtcTicks": 639315993645313149
+    },
+    "arm64-v8a/System.Globalization.Calendars.dll": {
+      "relativePath": "arm64-v8a/System.Globalization.Calendars.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993645323154
+    },
+    "arm64-v8a/System.Globalization.Extensions.dll": {
+      "relativePath": "arm64-v8a/System.Globalization.Extensions.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993645333219
+    },
+    "arm64-v8a/System.Globalization.dll": {
+      "relativePath": "arm64-v8a/System.Globalization.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993645353240
+    },
+    "arm64-v8a/System.IO.Compression.Brotli.dll": {
+      "relativePath": "arm64-v8a/System.IO.Compression.Brotli.dll",
+      "size": 82728,
+      "lastWriteTimeUtcTicks": 639315993645358358
+    },
+    "arm64-v8a/System.IO.Compression.FileSystem.dll": {
+      "relativePath": "arm64-v8a/System.IO.Compression.FileSystem.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993645378581
+    },
+    "arm64-v8a/System.IO.Compression.ZipFile.dll": {
+      "relativePath": "arm64-v8a/System.IO.Compression.ZipFile.dll",
+      "size": 149288,
+      "lastWriteTimeUtcTicks": 639315993645388880
+    },
+    "arm64-v8a/System.IO.Compression.dll": {
+      "relativePath": "arm64-v8a/System.IO.Compression.dll",
+      "size": 756520,
+      "lastWriteTimeUtcTicks": 639315993645402268
+    },
+    "arm64-v8a/System.IO.FileSystem.AccessControl.dll": {
+      "relativePath": "arm64-v8a/System.IO.FileSystem.AccessControl.dll",
+      "size": 32592,
+      "lastWriteTimeUtcTicks": 639315993645412378
+    },
+    "arm64-v8a/System.IO.FileSystem.DriveInfo.dll": {
+      "relativePath": "arm64-v8a/System.IO.FileSystem.DriveInfo.dll",
+      "size": 91984,
+      "lastWriteTimeUtcTicks": 639315993645425826
+    },
+    "arm64-v8a/System.IO.FileSystem.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.IO.FileSystem.Primitives.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993645450910
+    },
+    "arm64-v8a/System.IO.FileSystem.Watcher.dll": {
+      "relativePath": "arm64-v8a/System.IO.FileSystem.Watcher.dll",
+      "size": 139048,
+      "lastWriteTimeUtcTicks": 639315993645460956
+    },
+    "arm64-v8a/System.IO.FileSystem.dll": {
+      "relativePath": "arm64-v8a/System.IO.FileSystem.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993645470956
+    },
+    "arm64-v8a/System.IO.IsolatedStorage.dll": {
+      "relativePath": "arm64-v8a/System.IO.IsolatedStorage.dll",
+      "size": 81704,
+      "lastWriteTimeUtcTicks": 639315993645490955
+    },
+    "arm64-v8a/System.IO.MemoryMappedFiles.dll": {
+      "relativePath": "arm64-v8a/System.IO.MemoryMappedFiles.dll",
+      "size": 93480,
+      "lastWriteTimeUtcTicks": 639315993645500955
+    },
+    "arm64-v8a/System.IO.Pipelines.dll": {
+      "relativePath": "arm64-v8a/System.IO.Pipelines.dll",
+      "size": 209704,
+      "lastWriteTimeUtcTicks": 639315993645510950
+    },
+    "arm64-v8a/System.IO.Pipes.AccessControl.dll": {
+      "relativePath": "arm64-v8a/System.IO.Pipes.AccessControl.dll",
+      "size": 24360,
+      "lastWriteTimeUtcTicks": 639315993645530955
+    },
+    "arm64-v8a/System.IO.Pipes.dll": {
+      "relativePath": "arm64-v8a/System.IO.Pipes.dll",
+      "size": 147240,
+      "lastWriteTimeUtcTicks": 639315993645544524
+    },
+    "arm64-v8a/System.IO.UnmanagedMemoryStream.dll": {
+      "relativePath": "arm64-v8a/System.IO.UnmanagedMemoryStream.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993645559605
+    },
+    "arm64-v8a/System.IO.dll": {
+      "relativePath": "arm64-v8a/System.IO.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993645569613
+    },
+    "arm64-v8a/System.Linq.AsyncEnumerable.dll": {
+      "relativePath": "arm64-v8a/System.Linq.AsyncEnumerable.dll",
+      "size": 1641808,
+      "lastWriteTimeUtcTicks": 639315993645589612
+    },
+    "arm64-v8a/System.Linq.Expressions.dll": {
+      "relativePath": "arm64-v8a/System.Linq.Expressions.dll",
+      "size": 4821328,
+      "lastWriteTimeUtcTicks": 639315993645619621
+    },
+    "arm64-v8a/System.Linq.Parallel.dll": {
+      "relativePath": "arm64-v8a/System.Linq.Parallel.dll",
+      "size": 1010472,
+      "lastWriteTimeUtcTicks": 639315993645639613
+    },
+    "arm64-v8a/System.Linq.Queryable.dll": {
+      "relativePath": "arm64-v8a/System.Linq.Queryable.dll",
+      "size": 222504,
+      "lastWriteTimeUtcTicks": 639315993645649619
+    },
+    "arm64-v8a/System.Linq.dll": {
+      "relativePath": "arm64-v8a/System.Linq.dll",
+      "size": 862504,
+      "lastWriteTimeUtcTicks": 639315993645676704
+    },
+    "arm64-v8a/System.Memory.dll": {
+      "relativePath": "arm64-v8a/System.Memory.dll",
+      "size": 176424,
+      "lastWriteTimeUtcTicks": 639315993645686752
+    },
+    "arm64-v8a/System.Net.Http.Json.dll": {
+      "relativePath": "arm64-v8a/System.Net.Http.Json.dll",
+      "size": 127784,
+      "lastWriteTimeUtcTicks": 639315993645696753
+    },
+    "arm64-v8a/System.Net.Http.dll": {
+      "relativePath": "arm64-v8a/System.Net.Http.dll",
+      "size": 1986344,
+      "lastWriteTimeUtcTicks": 639315993645716746
+    },
+    "arm64-v8a/System.Net.HttpListener.dll": {
+      "relativePath": "arm64-v8a/System.Net.HttpListener.dll",
+      "size": 326440,
+      "lastWriteTimeUtcTicks": 639315993645726744
+    },
+    "arm64-v8a/System.Net.Mail.dll": {
+      "relativePath": "arm64-v8a/System.Net.Mail.dll",
+      "size": 633680,
+      "lastWriteTimeUtcTicks": 639315993645750591
+    },
+    "arm64-v8a/System.Net.NameResolution.dll": {
+      "relativePath": "arm64-v8a/System.Net.NameResolution.dll",
+      "size": 288552,
+      "lastWriteTimeUtcTicks": 639315993645770640
+    },
+    "arm64-v8a/System.Net.NetworkInformation.dll": {
+      "relativePath": "arm64-v8a/System.Net.NetworkInformation.dll",
+      "size": 113488,
+      "lastWriteTimeUtcTicks": 639315993645790636
+    },
+    "arm64-v8a/System.Net.Ping.dll": {
+      "relativePath": "arm64-v8a/System.Net.Ping.dll",
+      "size": 116048,
+      "lastWriteTimeUtcTicks": 639315993645800642
+    },
+    "arm64-v8a/System.Net.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.Net.Primitives.dll",
+      "size": 248656,
+      "lastWriteTimeUtcTicks": 639315993645820645
+    },
+    "arm64-v8a/System.Net.Quic.dll": {
+      "relativePath": "arm64-v8a/System.Net.Quic.dll",
+      "size": 393000,
+      "lastWriteTimeUtcTicks": 639315993645840634
+    },
+    "arm64-v8a/System.Net.Requests.dll": {
+      "relativePath": "arm64-v8a/System.Net.Requests.dll",
+      "size": 413480,
+      "lastWriteTimeUtcTicks": 639315993645850653
+    },
+    "arm64-v8a/System.Net.Security.dll": {
+      "relativePath": "arm64-v8a/System.Net.Security.dll",
+      "size": 723792,
+      "lastWriteTimeUtcTicks": 639315993645862448
+    },
+    "arm64-v8a/System.Net.ServerSentEvents.dll": {
+      "relativePath": "arm64-v8a/System.Net.ServerSentEvents.dll",
+      "size": 79184,
+      "lastWriteTimeUtcTicks": 639315993645882514
+    },
+    "arm64-v8a/System.Net.ServicePoint.dll": {
+      "relativePath": "arm64-v8a/System.Net.ServicePoint.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993645902451
+    },
+    "arm64-v8a/System.Net.Sockets.dll": {
+      "relativePath": "arm64-v8a/System.Net.Sockets.dll",
+      "size": 698664,
+      "lastWriteTimeUtcTicks": 639315993645922442
+    },
+    "arm64-v8a/System.Net.WebClient.dll": {
+      "relativePath": "arm64-v8a/System.Net.WebClient.dll",
+      "size": 173904,
+      "lastWriteTimeUtcTicks": 639315993645932443
+    },
+    "arm64-v8a/System.Net.WebHeaderCollection.dll": {
+      "relativePath": "arm64-v8a/System.Net.WebHeaderCollection.dll",
+      "size": 60200,
+      "lastWriteTimeUtcTicks": 639315993645952436
+    },
+    "arm64-v8a/System.Net.WebProxy.dll": {
+      "relativePath": "arm64-v8a/System.Net.WebProxy.dll",
+      "size": 36136,
+      "lastWriteTimeUtcTicks": 639315993645967533
+    },
+    "arm64-v8a/System.Net.WebSockets.Client.dll": {
+      "relativePath": "arm64-v8a/System.Net.WebSockets.Client.dll",
+      "size": 98640,
+      "lastWriteTimeUtcTicks": 639315993645977578
+    },
+    "arm64-v8a/System.Net.WebSockets.dll": {
+      "relativePath": "arm64-v8a/System.Net.WebSockets.dll",
+      "size": 262440,
+      "lastWriteTimeUtcTicks": 639315993645997575
+    },
+    "arm64-v8a/System.Net.dll": {
+      "relativePath": "arm64-v8a/System.Net.dll",
+      "size": 17192,
+      "lastWriteTimeUtcTicks": 639315993646007580
+    },
+    "arm64-v8a/System.Numerics.Vectors.dll": {
+      "relativePath": "arm64-v8a/System.Numerics.Vectors.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993646017576
+    },
+    "arm64-v8a/System.Numerics.dll": {
+      "relativePath": "arm64-v8a/System.Numerics.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993646027579
+    },
+    "arm64-v8a/System.ObjectModel.dll": {
+      "relativePath": "arm64-v8a/System.ObjectModel.dll",
+      "size": 76584,
+      "lastWriteTimeUtcTicks": 639315993646037579
+    },
+    "arm64-v8a/System.Private.CoreLib.dll": {
+      "relativePath": "arm64-v8a/System.Private.CoreLib.dll",
+      "size": 18890024,
+      "lastWriteTimeUtcTicks": 639315993646102657
+    },
+    "arm64-v8a/System.Private.DataContractSerialization.dll": {
+      "relativePath": "arm64-v8a/System.Private.DataContractSerialization.dll",
+      "size": 2365224,
+      "lastWriteTimeUtcTicks": 639315993646122665
+    },
+    "arm64-v8a/System.Private.Uri.dll": {
+      "relativePath": "arm64-v8a/System.Private.Uri.dll",
+      "size": 257872,
+      "lastWriteTimeUtcTicks": 639315993646142726
+    },
+    "arm64-v8a/System.Private.Xml.Linq.dll": {
+      "relativePath": "arm64-v8a/System.Private.Xml.Linq.dll",
+      "size": 439632,
+      "lastWriteTimeUtcTicks": 639315993646152665
+    },
+    "arm64-v8a/System.Private.Xml.dll": {
+      "relativePath": "arm64-v8a/System.Private.Xml.dll",
+      "size": 8959272,
+      "lastWriteTimeUtcTicks": 639315993646197615
+    },
+    "arm64-v8a/System.Reflection.DispatchProxy.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.DispatchProxy.dll",
+      "size": 72528,
+      "lastWriteTimeUtcTicks": 639315993646222955
+    },
+    "arm64-v8a/System.Reflection.Emit.ILGeneration.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Emit.ILGeneration.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993646233003
+    },
+    "arm64-v8a/System.Reflection.Emit.Lightweight.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Emit.Lightweight.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646242999
+    },
+    "arm64-v8a/System.Reflection.Emit.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Emit.dll",
+      "size": 341840,
+      "lastWriteTimeUtcTicks": 639315993646264362
+    },
+    "arm64-v8a/System.Reflection.Extensions.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Extensions.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993646274349
+    },
+    "arm64-v8a/System.Reflection.Metadata.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Metadata.dll",
+      "size": 1275688,
+      "lastWriteTimeUtcTicks": 639315993646294359
+    },
+    "arm64-v8a/System.Reflection.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.Primitives.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646304413
+    },
+    "arm64-v8a/System.Reflection.TypeExtensions.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.TypeExtensions.dll",
+      "size": 33576,
+      "lastWriteTimeUtcTicks": 639315993646316216
+    },
+    "arm64-v8a/System.Reflection.dll": {
+      "relativePath": "arm64-v8a/System.Reflection.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993646336262
+    },
+    "arm64-v8a/System.Resources.Reader.dll": {
+      "relativePath": "arm64-v8a/System.Resources.Reader.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993646336262
+    },
+    "arm64-v8a/System.Resources.ResourceManager.dll": {
+      "relativePath": "arm64-v8a/System.Resources.ResourceManager.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646361352
+    },
+    "arm64-v8a/System.Resources.Writer.dll": {
+      "relativePath": "arm64-v8a/System.Resources.Writer.dll",
+      "size": 45352,
+      "lastWriteTimeUtcTicks": 639315993646371351
+    },
+    "arm64-v8a/System.Runtime.CompilerServices.Unsafe.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993646381355
+    },
+    "arm64-v8a/System.Runtime.CompilerServices.VisualC.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.CompilerServices.VisualC.dll",
+      "size": 18728,
+      "lastWriteTimeUtcTicks": 639315993646401348
+    },
+    "arm64-v8a/System.Runtime.Extensions.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Extensions.dll",
+      "size": 17704,
+      "lastWriteTimeUtcTicks": 639315993646411352
+    },
+    "arm64-v8a/System.Runtime.Handles.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Handles.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646421351
+    },
+    "arm64-v8a/System.Runtime.InteropServices.JavaScript.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.InteropServices.JavaScript.dll",
+      "size": 37672,
+      "lastWriteTimeUtcTicks": 639315993646431351
+    },
+    "arm64-v8a/System.Runtime.InteropServices.RuntimeInformation.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.InteropServices.RuntimeInformation.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993646451362
+    },
+    "arm64-v8a/System.Runtime.InteropServices.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.InteropServices.dll",
+      "size": 110416,
+      "lastWriteTimeUtcTicks": 639315993646461624
+    },
+    "arm64-v8a/System.Runtime.Intrinsics.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Intrinsics.dll",
+      "size": 18768,
+      "lastWriteTimeUtcTicks": 639315993646471619
+    },
+    "arm64-v8a/System.Runtime.Loader.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Loader.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993646485940
+    },
+    "arm64-v8a/System.Runtime.Numerics.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Numerics.dll",
+      "size": 572712,
+      "lastWriteTimeUtcTicks": 639315993646510504
+    },
+    "arm64-v8a/System.Runtime.Serialization.Formatters.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Serialization.Formatters.dll",
+      "size": 127272,
+      "lastWriteTimeUtcTicks": 639315993646520567
+    },
+    "arm64-v8a/System.Runtime.Serialization.Json.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Serialization.Json.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646541722
+    },
+    "arm64-v8a/System.Runtime.Serialization.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Serialization.Primitives.dll",
+      "size": 29480,
+      "lastWriteTimeUtcTicks": 639315993646551735
+    },
+    "arm64-v8a/System.Runtime.Serialization.Xml.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Serialization.Xml.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993646565005
+    },
+    "arm64-v8a/System.Runtime.Serialization.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.Serialization.dll",
+      "size": 16720,
+      "lastWriteTimeUtcTicks": 639315993646585054
+    },
+    "arm64-v8a/System.Runtime.dll": {
+      "relativePath": "arm64-v8a/System.Runtime.dll",
+      "size": 45864,
+      "lastWriteTimeUtcTicks": 639315993646595038
+    },
+    "arm64-v8a/System.Security.AccessControl.dll": {
+      "relativePath": "arm64-v8a/System.Security.AccessControl.dll",
+      "size": 55080,
+      "lastWriteTimeUtcTicks": 639315993646605045
+    },
+    "arm64-v8a/System.Security.Claims.dll": {
+      "relativePath": "arm64-v8a/System.Security.Claims.dll",
+      "size": 101160,
+      "lastWriteTimeUtcTicks": 639315993646624994
+    },
+    "arm64-v8a/System.Security.Cryptography.Algorithms.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.Algorithms.dll",
+      "size": 17192,
+      "lastWriteTimeUtcTicks": 639315993646634999
+    },
+    "arm64-v8a/System.Security.Cryptography.Cng.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.Cng.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993646650042
+    },
+    "arm64-v8a/System.Security.Cryptography.Csp.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.Csp.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993646660095
+    },
+    "arm64-v8a/System.Security.Cryptography.Encoding.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.Encoding.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646680096
+    },
+    "arm64-v8a/System.Security.Cryptography.OpenSsl.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.OpenSsl.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993646690090
+    },
+    "arm64-v8a/System.Security.Cryptography.Primitives.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.Primitives.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646700158
+    },
+    "arm64-v8a/System.Security.Cryptography.X509Certificates.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.X509Certificates.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993646713531
+    },
+    "arm64-v8a/System.Security.Cryptography.dll": {
+      "relativePath": "arm64-v8a/System.Security.Cryptography.dll",
+      "size": 2731304,
+      "lastWriteTimeUtcTicks": 639315993646743650
+    },
+    "arm64-v8a/System.Security.Principal.Windows.dll": {
+      "relativePath": "arm64-v8a/System.Security.Principal.Windows.dll",
+      "size": 37712,
+      "lastWriteTimeUtcTicks": 639315993646753583
+    },
+    "arm64-v8a/System.Security.Principal.dll": {
+      "relativePath": "arm64-v8a/System.Security.Principal.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993646766205
+    },
+    "arm64-v8a/System.Security.SecureString.dll": {
+      "relativePath": "arm64-v8a/System.Security.SecureString.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646776211
+    },
+    "arm64-v8a/System.Security.dll": {
+      "relativePath": "arm64-v8a/System.Security.dll",
+      "size": 18216,
+      "lastWriteTimeUtcTicks": 639315993646796208
+    },
+    "arm64-v8a/System.ServiceModel.Web.dll": {
+      "relativePath": "arm64-v8a/System.ServiceModel.Web.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993646806276
+    },
+    "arm64-v8a/System.ServiceProcess.dll": {
+      "relativePath": "arm64-v8a/System.ServiceProcess.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646816856
+    },
+    "arm64-v8a/System.Text.Encoding.CodePages.dll": {
+      "relativePath": "arm64-v8a/System.Text.Encoding.CodePages.dll",
+      "size": 864552,
+      "lastWriteTimeUtcTicks": 639315993646841369
+    },
+    "arm64-v8a/System.Text.Encoding.Extensions.dll": {
+      "relativePath": "arm64-v8a/System.Text.Encoding.Extensions.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646856417
+    },
+    "arm64-v8a/System.Text.Encoding.dll": {
+      "relativePath": "arm64-v8a/System.Text.Encoding.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646866468
+    },
+    "arm64-v8a/System.Text.Encodings.Web.dll": {
+      "relativePath": "arm64-v8a/System.Text.Encodings.Web.dll",
+      "size": 122664,
+      "lastWriteTimeUtcTicks": 639315993646886516
+    },
+    "arm64-v8a/System.Text.Json.dll": {
+      "relativePath": "arm64-v8a/System.Text.Json.dll",
+      "size": 2787112,
+      "lastWriteTimeUtcTicks": 639315993646906517
+    },
+    "arm64-v8a/System.Text.RegularExpressions.dll": {
+      "relativePath": "arm64-v8a/System.Text.RegularExpressions.dll",
+      "size": 1185576,
+      "lastWriteTimeUtcTicks": 639315993646926505
+    },
+    "arm64-v8a/System.Threading.AccessControl.dll": {
+      "relativePath": "arm64-v8a/System.Threading.AccessControl.dll",
+      "size": 33576,
+      "lastWriteTimeUtcTicks": 639315993646936507
+    },
+    "arm64-v8a/System.Threading.Channels.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Channels.dll",
+      "size": 165672,
+      "lastWriteTimeUtcTicks": 639315993646950157
+    },
+    "arm64-v8a/System.Threading.Overlapped.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Overlapped.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993646970210
+    },
+    "arm64-v8a/System.Threading.Tasks.Dataflow.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Tasks.Dataflow.dll",
+      "size": 527184,
+      "lastWriteTimeUtcTicks": 639315993646980210
+    },
+    "arm64-v8a/System.Threading.Tasks.Extensions.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Tasks.Extensions.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993647000210
+    },
+    "arm64-v8a/System.Threading.Tasks.Parallel.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Tasks.Parallel.dll",
+      "size": 138064,
+      "lastWriteTimeUtcTicks": 639315993647010210
+    },
+    "arm64-v8a/System.Threading.Tasks.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Tasks.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993647020212
+    },
+    "arm64-v8a/System.Threading.Thread.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Thread.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993647040203
+    },
+    "arm64-v8a/System.Threading.ThreadPool.dll": {
+      "relativePath": "arm64-v8a/System.Threading.ThreadPool.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647050203
+    },
+    "arm64-v8a/System.Threading.Timer.dll": {
+      "relativePath": "arm64-v8a/System.Threading.Timer.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993647060928
+    },
+    "arm64-v8a/System.Threading.dll": {
+      "relativePath": "arm64-v8a/System.Threading.dll",
+      "size": 80680,
+      "lastWriteTimeUtcTicks": 639315993647070931
+    },
+    "arm64-v8a/System.Transactions.Local.dll": {
+      "relativePath": "arm64-v8a/System.Transactions.Local.dll",
+      "size": 389928,
+      "lastWriteTimeUtcTicks": 639315993647150935
+    },
+    "arm64-v8a/System.Transactions.dll": {
+      "relativePath": "arm64-v8a/System.Transactions.dll",
+      "size": 16680,
+      "lastWriteTimeUtcTicks": 639315993647162846
+    },
+    "arm64-v8a/System.ValueTuple.dll": {
+      "relativePath": "arm64-v8a/System.ValueTuple.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647172897
+    },
+    "arm64-v8a/System.Web.HttpUtility.dll": {
+      "relativePath": "arm64-v8a/System.Web.HttpUtility.dll",
+      "size": 56616,
+      "lastWriteTimeUtcTicks": 639315993647182894
+    },
+    "arm64-v8a/System.Web.dll": {
+      "relativePath": "arm64-v8a/System.Web.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993647202842
+    },
+    "arm64-v8a/System.Windows.dll": {
+      "relativePath": "arm64-v8a/System.Windows.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647217291
+    },
+    "arm64-v8a/System.Xml.Linq.dll": {
+      "relativePath": "arm64-v8a/System.Xml.Linq.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647227340
+    },
+    "arm64-v8a/System.Xml.ReaderWriter.dll": {
+      "relativePath": "arm64-v8a/System.Xml.ReaderWriter.dll",
+      "size": 21800,
+      "lastWriteTimeUtcTicks": 639315993647237346
+    },
+    "arm64-v8a/System.Xml.Serialization.dll": {
+      "relativePath": "arm64-v8a/System.Xml.Serialization.dll",
+      "size": 16208,
+      "lastWriteTimeUtcTicks": 639315993647252388
+    },
+    "arm64-v8a/System.Xml.XDocument.dll": {
+      "relativePath": "arm64-v8a/System.Xml.XDocument.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647262442
+    },
+    "arm64-v8a/System.Xml.XPath.XDocument.dll": {
+      "relativePath": "arm64-v8a/System.Xml.XPath.XDocument.dll",
+      "size": 17192,
+      "lastWriteTimeUtcTicks": 639315993647282439
+    },
+    "arm64-v8a/System.Xml.XPath.dll": {
+      "relativePath": "arm64-v8a/System.Xml.XPath.dll",
+      "size": 15696,
+      "lastWriteTimeUtcTicks": 639315993647292440
+    },
+    "arm64-v8a/System.Xml.XmlDocument.dll": {
+      "relativePath": "arm64-v8a/System.Xml.XmlDocument.dll",
+      "size": 15656,
+      "lastWriteTimeUtcTicks": 639315993647302443
+    },
+    "arm64-v8a/System.Xml.XmlSerializer.dll": {
+      "relativePath": "arm64-v8a/System.Xml.XmlSerializer.dll",
+      "size": 17704,
+      "lastWriteTimeUtcTicks": 639315993647322436
+    },
+    "arm64-v8a/System.Xml.dll": {
+      "relativePath": "arm64-v8a/System.Xml.dll",
+      "size": 23376,
+      "lastWriteTimeUtcTicks": 639315993647332442
+    },
+    "arm64-v8a/System.dll": {
+      "relativePath": "arm64-v8a/System.dll",
+      "size": 50472,
+      "lastWriteTimeUtcTicks": 639315993647342441
+    },
+    "arm64-v8a/WindowsBase.dll": {
+      "relativePath": "arm64-v8a/WindowsBase.dll",
+      "size": 16168,
+      "lastWriteTimeUtcTicks": 639315993647357479
+    },
+    "arm64-v8a/mscorlib.dll": {
+      "relativePath": "arm64-v8a/mscorlib.dll",
+      "size": 59728,
+      "lastWriteTimeUtcTicks": 639315993647367530
+    },
+    "arm64-v8a/netstandard.dll": {
+      "relativePath": "arm64-v8a/netstandard.dll",
+      "size": 101160,
+      "lastWriteTimeUtcTicks": 639315993647387524
+    },
+    "arm64-v8a/Java.Interop.dll": {
+      "relativePath": "arm64-v8a/Java.Interop.dll",
+      "size": 279352,
+      "lastWriteTimeUtcTicks": 639315993647397598
+    },
+    "arm64-v8a/Mono.Android.Export.dll": {
+      "relativePath": "arm64-v8a/Mono.Android.Export.dll",
+      "size": 83768,
+      "lastWriteTimeUtcTicks": 639315993647427533
+    },
+    "arm64-v8a/Mono.Android.Runtime.dll": {
+      "relativePath": "arm64-v8a/Mono.Android.Runtime.dll",
+      "size": 32096,
+      "lastWriteTimeUtcTicks": 639315993647437530
+    },
+    "arm64-v8a/Mono.Android.dll": {
+      "relativePath": "arm64-v8a/Mono.Android.dll",
+      "size": 42162528,
+      "lastWriteTimeUtcTicks": 639315993647562394
+    },
+    "arm64-v8a/System.IO.Hashing.dll": {
+      "relativePath": "arm64-v8a/System.IO.Hashing.dll",
+      "size": 56160,
+      "lastWriteTimeUtcTicks": 639315993649610858
+    },
+    "arm64-v8a/GoogleGson.dll": {
+      "relativePath": "arm64-v8a/GoogleGson.dll",
+      "size": 173880,
+      "lastWriteTimeUtcTicks": 639315993649762872
+    },
+    "arm64-v8a/Microsoft.Extensions.Configuration.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Configuration.dll",
+      "size": 44880,
+      "lastWriteTimeUtcTicks": 639315993649796234
+    },
+    "arm64-v8a/Microsoft.Extensions.DependencyInjection.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.DependencyInjection.dll",
+      "size": 97064,
+      "lastWriteTimeUtcTicks": 639315993649806185
+    },
+    "arm64-v8a/Microsoft.Extensions.Logging.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Logging.dll",
+      "size": 51536,
+      "lastWriteTimeUtcTicks": 639315993649826234
+    },
+    "arm64-v8a/Microsoft.Extensions.Logging.Debug.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Extensions.Logging.Debug.dll",
+      "size": 19752,
+      "lastWriteTimeUtcTicks": 639315993649836196
+    },
+    "arm64-v8a/Microsoft.Maui.Controls.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Controls.dll",
+      "size": 2147112,
+      "lastWriteTimeUtcTicks": 639315993650928724
+    },
+    "arm64-v8a/Microsoft.Maui.Controls.Xaml.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Controls.Xaml.dll",
+      "size": 146728,
+      "lastWriteTimeUtcTicks": 639315993651043834
+    },
+    "arm64-v8a/Microsoft.Maui.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.dll",
+      "size": 1044816,
+      "lastWriteTimeUtcTicks": 639315993651424398
+    },
+    "arm64-v8a/Microsoft.Maui.Essentials.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Essentials.dll",
+      "size": 489296,
+      "lastWriteTimeUtcTicks": 639315993651634797
+    },
+    "arm64-v8a/Microsoft.Maui.Graphics.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Graphics.dll",
+      "size": 210728,
+      "lastWriteTimeUtcTicks": 639315993651679971
+    },
+    "arm64-v8a/Microsoft.Win32.SystemEvents.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Win32.SystemEvents.dll",
+      "size": 26224,
+      "lastWriteTimeUtcTicks": 639315993651709956
+    },
+    "arm64-v8a/QRCoder.dll": {
+      "relativePath": "arm64-v8a/QRCoder.dll",
+      "size": 204288,
+      "lastWriteTimeUtcTicks": 639315993651719948
+    },
+    "arm64-v8a/SkiaSharp.dll": {
+      "relativePath": "arm64-v8a/SkiaSharp.dll",
+      "size": 486472,
+      "lastWriteTimeUtcTicks": 639315993651739954
+    },
+    "arm64-v8a/System.Drawing.Common.dll": {
+      "relativePath": "arm64-v8a/System.Drawing.Common.dll",
+      "size": 427112,
+      "lastWriteTimeUtcTicks": 639315993651760526
+    },
+    "arm64-v8a/Xamarin.Android.Glide.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.dll",
+      "size": 1214776,
+      "lastWriteTimeUtcTicks": 639315993652138136
+    },
+    "arm64-v8a/Xamarin.Android.Glide.Annotations.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.Annotations.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993652233218
+    },
+    "arm64-v8a/Xamarin.Android.Glide.DiskLruCache.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.DiskLruCache.dll",
+      "size": 25400,
+      "lastWriteTimeUtcTicks": 639315993652298362
+    },
+    "arm64-v8a/Xamarin.Android.Glide.GifDecoder.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.GifDecoder.dll",
+      "size": 62816,
+      "lastWriteTimeUtcTicks": 639315993652328347
+    },
+    "arm64-v8a/Xamarin.AndroidX.Activity.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Activity.dll",
+      "size": 216928,
+      "lastWriteTimeUtcTicks": 639315993652563691
+    },
+    "arm64-v8a/Xamarin.AndroidX.Activity.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Activity.Ktx.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993652603748
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993652623747
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.Experimental.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.Experimental.dll",
+      "size": 38240,
+      "lastWriteTimeUtcTicks": 639315993652649006
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.Jvm.dll",
+      "size": 220472,
+      "lastWriteTimeUtcTicks": 639315993652719156
+    },
+    "arm64-v8a/Xamarin.AndroidX.AppCompat.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.AppCompat.dll",
+      "size": 1305440,
+      "lastWriteTimeUtcTicks": 639315993653236668
+    },
+    "arm64-v8a/Xamarin.AndroidX.AppCompat.AppCompatResources.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.AppCompat.AppCompatResources.dll",
+      "size": 103264,
+      "lastWriteTimeUtcTicks": 639315993653321799
+    },
+    "arm64-v8a/Xamarin.AndroidX.Arch.Core.Common.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Arch.Core.Common.dll",
+      "size": 38752,
+      "lastWriteTimeUtcTicks": 639315993653406936
+    },
+    "arm64-v8a/Xamarin.AndroidX.Arch.Core.Runtime.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Arch.Core.Runtime.dll",
+      "size": 27960,
+      "lastWriteTimeUtcTicks": 639315993653436930
+    },
+    "arm64-v8a/Xamarin.AndroidX.Biometric.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Biometric.dll",
+      "size": 58168,
+      "lastWriteTimeUtcTicks": 639315993653462017
+    },
+    "arm64-v8a/Xamarin.AndroidX.Browser.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Browser.dll",
+      "size": 533304,
+      "lastWriteTimeUtcTicks": 639315993653522021
+    },
+    "arm64-v8a/Xamarin.AndroidX.CardView.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CardView.dll",
+      "size": 35128,
+      "lastWriteTimeUtcTicks": 639315993653576712
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993653596768
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.Jvm.dll",
+      "size": 632120,
+      "lastWriteTimeUtcTicks": 639315993653692009
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.Ktx.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993653732037
+    },
+    "arm64-v8a/Xamarin.AndroidX.Concurrent.Futures.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Concurrent.Futures.dll",
+      "size": 36152,
+      "lastWriteTimeUtcTicks": 639315993653767187
+    },
+    "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.dll",
+      "size": 752440,
+      "lastWriteTimeUtcTicks": 639315993653957333
+    },
+    "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.Core.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.Core.dll",
+      "size": 1466720,
+      "lastWriteTimeUtcTicks": 639315993654037380
+    },
+    "arm64-v8a/Xamarin.AndroidX.CoordinatorLayout.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CoordinatorLayout.dll",
+      "size": 112480,
+      "lastWriteTimeUtcTicks": 639315993654122872
+    },
+    "arm64-v8a/Xamarin.AndroidX.Core.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Core.dll",
+      "size": 2597376,
+      "lastWriteTimeUtcTicks": 639315993655634051
+    },
+    "arm64-v8a/Xamarin.AndroidX.Core.Core.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Core.Core.Ktx.dll",
+      "size": 15712,
+      "lastWriteTimeUtcTicks": 639315993655774096
+    },
+    "arm64-v8a/Xamarin.AndroidX.Core.ViewTree.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Core.ViewTree.dll",
+      "size": 19768,
+      "lastWriteTimeUtcTicks": 639315993655794094
+    },
+    "arm64-v8a/Xamarin.AndroidX.Credentials.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Credentials.dll",
+      "size": 566584,
+      "lastWriteTimeUtcTicks": 639315993655834096
+    },
+    "arm64-v8a/Xamarin.AndroidX.CursorAdapter.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CursorAdapter.dll",
+      "size": 63840,
+      "lastWriteTimeUtcTicks": 639315993655909234
+    },
+    "arm64-v8a/Xamarin.AndroidX.CustomView.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CustomView.dll",
+      "size": 74552,
+      "lastWriteTimeUtcTicks": 639315993655939233
+    },
+    "arm64-v8a/Xamarin.AndroidX.CustomView.PoolingContainer.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CustomView.PoolingContainer.dll",
+      "size": 25440,
+      "lastWriteTimeUtcTicks": 639315993655970617
+    },
+    "arm64-v8a/Xamarin.AndroidX.DrawerLayout.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.DrawerLayout.dll",
+      "size": 67384,
+      "lastWriteTimeUtcTicks": 639315993656064011
+    },
+    "arm64-v8a/Xamarin.AndroidX.DynamicAnimation.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.DynamicAnimation.dll",
+      "size": 73056,
+      "lastWriteTimeUtcTicks": 639315993656094034
+    },
+    "arm64-v8a/Xamarin.AndroidX.Emoji2.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Emoji2.dll",
+      "size": 288568,
+      "lastWriteTimeUtcTicks": 639315993656179161
+    },
+    "arm64-v8a/Xamarin.AndroidX.Emoji2.ViewsHelper.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Emoji2.ViewsHelper.dll",
+      "size": 25912,
+      "lastWriteTimeUtcTicks": 639315993656219161
+    },
+    "arm64-v8a/Xamarin.AndroidX.ExifInterface.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ExifInterface.dll",
+      "size": 73016,
+      "lastWriteTimeUtcTicks": 639315993656249146
+    },
+    "arm64-v8a/Xamarin.AndroidX.Fragment.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Fragment.dll",
+      "size": 384312,
+      "lastWriteTimeUtcTicks": 639315993656299676
+    },
+    "arm64-v8a/Xamarin.AndroidX.Fragment.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Fragment.Ktx.dll",
+      "size": 26464,
+      "lastWriteTimeUtcTicks": 639315993656339686
+    },
+    "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993656364762
+    },
+    "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.Android.dll",
+      "size": 96568,
+      "lastWriteTimeUtcTicks": 639315993656384755
+    },
+    "arm64-v8a/Xamarin.AndroidX.Interpolator.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Interpolator.dll",
+      "size": 25912,
+      "lastWriteTimeUtcTicks": 639315993656414758
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.dll",
+      "size": 16184,
+      "lastWriteTimeUtcTicks": 639315993656434765
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.Jvm.dll",
+      "size": 72504,
+      "lastWriteTimeUtcTicks": 639315993656499904
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.dll",
+      "size": 39224,
+      "lastWriteTimeUtcTicks": 639315993656580001
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.dll",
+      "size": 36664,
+      "lastWriteTimeUtcTicks": 639315993656609998
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.dll",
+      "size": 16224,
+      "lastWriteTimeUtcTicks": 639315993656630008
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Process.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Process.dll",
+      "size": 22328,
+      "lastWriteTimeUtcTicks": 639315993656655095
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.dll",
+      "size": 15160,
+      "lastWriteTimeUtcTicks": 639315993656675109
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Android.dll",
+      "size": 54072,
+      "lastWriteTimeUtcTicks": 639315993656695116
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.dll",
+      "size": 15712,
+      "lastWriteTimeUtcTicks": 639315993656725110
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.dll",
+      "size": 16224,
+      "lastWriteTimeUtcTicks": 639315993656735107
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.dll",
+      "size": 16696,
+      "lastWriteTimeUtcTicks": 639315993656770188
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Android.dll",
+      "size": 92984,
+      "lastWriteTimeUtcTicks": 639315993656800197
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.dll",
+      "size": 16184,
+      "lastWriteTimeUtcTicks": 639315993656830193
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993656850198
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.dll",
+      "size": 75064,
+      "lastWriteTimeUtcTicks": 639315993656872485
+    },
+    "arm64-v8a/Xamarin.AndroidX.Loader.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Loader.dll",
+      "size": 71480,
+      "lastWriteTimeUtcTicks": 639315993656912609
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Common.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Common.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993656932532
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Common.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Common.Android.dll",
+      "size": 233784,
+      "lastWriteTimeUtcTicks": 639315993657027684
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Fragment.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Fragment.dll",
+      "size": 60728,
+      "lastWriteTimeUtcTicks": 639315993657112840
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.dll",
+      "size": 15712,
+      "lastWriteTimeUtcTicks": 639315993657142838
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.Android.dll",
+      "size": 124768,
+      "lastWriteTimeUtcTicks": 639315993657174505
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.UI.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.UI.dll",
+      "size": 57184,
+      "lastWriteTimeUtcTicks": 639315993657204509
+    },
+    "arm64-v8a/Xamarin.AndroidX.NavigationEvent.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.NavigationEvent.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993657234524
+    },
+    "arm64-v8a/Xamarin.AndroidX.NavigationEvent.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.NavigationEvent.Android.dll",
+      "size": 80736,
+      "lastWriteTimeUtcTicks": 639315993657259618
+    },
+    "arm64-v8a/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.dll",
+      "size": 52576,
+      "lastWriteTimeUtcTicks": 639315993657299642
+    },
+    "arm64-v8a/Xamarin.AndroidX.RecyclerView.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.RecyclerView.dll",
+      "size": 668472,
+      "lastWriteTimeUtcTicks": 639315993657364688
+    },
+    "arm64-v8a/Xamarin.AndroidX.ResourceInspection.Annotation.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ResourceInspection.Annotation.dll",
+      "size": 30560,
+      "lastWriteTimeUtcTicks": 639315993657424681
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993657449725
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Android.dll",
+      "size": 97592,
+      "lastWriteTimeUtcTicks": 639315993657479823
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Ktx.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Ktx.dll",
+      "size": 16224,
+      "lastWriteTimeUtcTicks": 639315993657509846
+    },
+    "arm64-v8a/Xamarin.AndroidX.Security.SecurityCrypto.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Security.SecurityCrypto.dll",
+      "size": 46648,
+      "lastWriteTimeUtcTicks": 639315993657539832
+    },
+    "arm64-v8a/Xamarin.AndroidX.SlidingPaneLayout.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SlidingPaneLayout.dll",
+      "size": 50016,
+      "lastWriteTimeUtcTicks": 639315993657582716
+    },
+    "arm64-v8a/Xamarin.AndroidX.Startup.StartupRuntime.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Startup.StartupRuntime.dll",
+      "size": 31032,
+      "lastWriteTimeUtcTicks": 639315993657642725
+    },
+    "arm64-v8a/Xamarin.AndroidX.SwipeRefreshLayout.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SwipeRefreshLayout.dll",
+      "size": 77624,
+      "lastWriteTimeUtcTicks": 639315993657695170
+    },
+    "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.dll",
+      "size": 15160,
+      "lastWriteTimeUtcTicks": 639315993657725164
+    },
+    "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.Android.dll",
+      "size": 23864,
+      "lastWriteTimeUtcTicks": 639315993657735176
+    },
+    "arm64-v8a/Xamarin.AndroidX.Transition.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Transition.dll",
+      "size": 185184,
+      "lastWriteTimeUtcTicks": 639315993657780259
+    },
+    "arm64-v8a/Xamarin.AndroidX.VectorDrawable.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VectorDrawable.dll",
+      "size": 36192,
+      "lastWriteTimeUtcTicks": 639315993657810265
+    },
+    "arm64-v8a/Xamarin.AndroidX.VectorDrawable.Animated.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VectorDrawable.Animated.dll",
+      "size": 48992,
+      "lastWriteTimeUtcTicks": 639315993657850260
+    },
+    "arm64-v8a/Xamarin.AndroidX.VersionedParcelable.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VersionedParcelable.dll",
+      "size": 122680,
+      "lastWriteTimeUtcTicks": 639315993657875396
+    },
+    "arm64-v8a/Xamarin.AndroidX.ViewPager.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ViewPager.dll",
+      "size": 96096,
+      "lastWriteTimeUtcTicks": 639315993657915398
+    },
+    "arm64-v8a/Xamarin.AndroidX.ViewPager2.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ViewPager2.dll",
+      "size": 74552,
+      "lastWriteTimeUtcTicks": 639315993657950437
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.dll",
+      "size": 279392,
+      "lastWriteTimeUtcTicks": 639315993658085678
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.dll",
+      "size": 15712,
+      "lastWriteTimeUtcTicks": 639315993658135624
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.Jvm.dll",
+      "size": 35680,
+      "lastWriteTimeUtcTicks": 639315993658160720
+    },
+    "arm64-v8a/Xamarin.Google.Android.Material.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Google.Android.Material.dll",
+      "size": 3280696,
+      "lastWriteTimeUtcTicks": 639315993658942318
+    },
+    "arm64-v8a/Jsr305Binding.dll": {
+      "relativePath": "arm64-v8a/Jsr305Binding.dll",
+      "size": 102200,
+      "lastWriteTimeUtcTicks": 639315993659202150
+    },
+    "arm64-v8a/Xamarin.Google.Crypto.Tink.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Google.Crypto.Tink.Android.dll",
+      "size": 6383104,
+      "lastWriteTimeUtcTicks": 639315993661629246
+    },
+    "arm64-v8a/Xamarin.Google.ErrorProne.Annotations.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Google.ErrorProne.Annotations.dll",
+      "size": 101688,
+      "lastWriteTimeUtcTicks": 639315993661937251
+    },
+    "arm64-v8a/Xamarin.Google.Guava.ListenableFuture.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Google.Guava.ListenableFuture.dll",
+      "size": 26976,
+      "lastWriteTimeUtcTicks": 639315993661992331
+    },
+    "arm64-v8a/Xamarin.Jetbrains.Annotations.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Jetbrains.Annotations.dll",
+      "size": 165728,
+      "lastWriteTimeUtcTicks": 639315993662042327
+    },
+    "arm64-v8a/Xamarin.JSpecify.dll": {
+      "relativePath": "arm64-v8a/Xamarin.JSpecify.dll",
+      "size": 28472,
+      "lastWriteTimeUtcTicks": 639315993662097392
+    },
+    "arm64-v8a/Xamarin.Kotlin.StdLib.dll": {
+      "relativePath": "arm64-v8a/Xamarin.Kotlin.StdLib.dll",
+      "size": 2439680,
+      "lastWriteTimeUtcTicks": 639315993663201509
+    },
+    "arm64-v8a/Xamarin.KotlinX.AtomicFU.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.AtomicFU.dll",
+      "size": 15672,
+      "lastWriteTimeUtcTicks": 639315993663326520
+    },
+    "arm64-v8a/Xamarin.KotlinX.AtomicFU.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.AtomicFU.Jvm.dll",
+      "size": 65888,
+      "lastWriteTimeUtcTicks": 639315993663364502
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Android.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Android.dll",
+      "size": 27488,
+      "lastWriteTimeUtcTicks": 639315993663394552
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.dll",
+      "size": 16184,
+      "lastWriteTimeUtcTicks": 639315993663424537
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.Jvm.dll",
+      "size": 584504,
+      "lastWriteTimeUtcTicks": 639315993663529755
+    },
+    "arm64-v8a/Xamarin.KotlinX.Serialization.Core.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Serialization.Core.dll",
+      "size": 16224,
+      "lastWriteTimeUtcTicks": 639315993663624494
+    },
+    "arm64-v8a/Xamarin.KotlinX.Serialization.Core.Jvm.dll": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Serialization.Core.Jvm.dll",
+      "size": 312672,
+      "lastWriteTimeUtcTicks": 639315993663669625
+    },
+    "arm64-v8a/ar/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ar/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663714879
+    },
+    "arm64-v8a/ca/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ca/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663724891
+    },
+    "arm64-v8a/cs/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/cs/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663749927
+    },
+    "arm64-v8a/da/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/da/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663769967
+    },
+    "arm64-v8a/de/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/de/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663789972
+    },
+    "arm64-v8a/el/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/el/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663809974
+    },
+    "arm64-v8a/es/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/es/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663819971
+    },
+    "arm64-v8a/fi/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/fi/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663839979
+    },
+    "arm64-v8a/fr/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/fr/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663849977
+    },
+    "arm64-v8a/he/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/he/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663870676
+    },
+    "arm64-v8a/hi/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/hi/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663880648
+    },
+    "arm64-v8a/hr/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/hr/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663890652
+    },
+    "arm64-v8a/hu/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/hu/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663910643
+    },
+    "arm64-v8a/id/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/id/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663920647
+    },
+    "arm64-v8a/it/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/it/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663930648
+    },
+    "arm64-v8a/ja/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ja/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663950643
+    },
+    "arm64-v8a/ko/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ko/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663964788
+    },
+    "arm64-v8a/ms/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ms/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993663974782
+    },
+    "arm64-v8a/nb/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/nb/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993663984793
+    },
+    "arm64-v8a/nl/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/nl/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664004800
+    },
+    "arm64-v8a/pl/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/pl/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664014790
+    },
+    "arm64-v8a/pt-BR/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/pt-BR/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664024790
+    },
+    "arm64-v8a/pt/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/pt/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664034784
+    },
+    "arm64-v8a/ro/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ro/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664059848
+    },
+    "arm64-v8a/ru/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/ru/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664069854
+    },
+    "arm64-v8a/sk/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/sk/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664079855
+    },
+    "arm64-v8a/sv/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/sv/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664089853
+    },
+    "arm64-v8a/th/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/th/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664109844
+    },
+    "arm64-v8a/tr/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/tr/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664119853
+    },
+    "arm64-v8a/uk/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/uk/Microsoft.Maui.Controls.resources.dll",
+      "size": 15184,
+      "lastWriteTimeUtcTicks": 639315993664139860
+    },
+    "arm64-v8a/vi/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/vi/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664149858
+    },
+    "arm64-v8a/zh-HK/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/zh-HK/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664170995
+    },
+    "arm64-v8a/zh-Hans/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/zh-Hans/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664180990
+    },
+    "arm64-v8a/zh-Hant/Microsoft.Maui.Controls.resources.dll": {
+      "relativePath": "arm64-v8a/zh-Hant/Microsoft.Maui.Controls.resources.dll",
+      "size": 15144,
+      "lastWriteTimeUtcTicks": 639315993664190985
+    },
+    "arm64-v8a/FilaCero.Domain.dll": {
+      "relativePath": "arm64-v8a/FilaCero.Domain.dll",
+      "size": 43008,
+      "lastWriteTimeUtcTicks": 639315993664210995
+    },
+    "arm64-v8a/Microsoft.Maui.Controls.HotReload.Forms.dll": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Controls.HotReload.Forms.dll",
+      "size": 299872,
+      "lastWriteTimeUtcTicks": 639315993664230981
+    },
+    "arm64-v8a/Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll": {
+      "relativePath": "arm64-v8a/Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll",
+      "size": 57144,
+      "lastWriteTimeUtcTicks": 639315993664240980
+    },
+    "arm64-v8a/Microsoft.VisualStudio.DesignTools.TapContract.dll": {
+      "relativePath": "arm64-v8a/Microsoft.VisualStudio.DesignTools.TapContract.dll",
+      "size": 78136,
+      "lastWriteTimeUtcTicks": 639315993664256050
+    },
+    "arm64-v8a/Microsoft.VisualStudio.DesignTools.XamlTapContract.dll": {
+      "relativePath": "arm64-v8a/Microsoft.VisualStudio.DesignTools.XamlTapContract.dll",
+      "size": 60728,
+      "lastWriteTimeUtcTicks": 639315993664266098
+    },
+    "arm64-v8a/_Microsoft.Android.Resource.Designer.dll": {
+      "relativePath": "arm64-v8a/_Microsoft.Android.Resource.Designer.dll",
+      "size": 865280,
+      "lastWriteTimeUtcTicks": 639315993664286135
+    },
+    "arm64-v8a/FilaCero.Mobile.pdb": {
+      "relativePath": "arm64-v8a/FilaCero.Mobile.pdb",
+      "size": 151268,
+      "lastWriteTimeUtcTicks": 639315993644450812
+    },
+    "arm64-v8a/FilaCero.Domain.pdb": {
+      "relativePath": "arm64-v8a/FilaCero.Domain.pdb",
+      "size": 25468,
+      "lastWriteTimeUtcTicks": 639315993664220983
+    },
+    "arm64-v8a/GoogleGson.pdb": {
+      "relativePath": "arm64-v8a/GoogleGson.pdb",
+      "size": 166352,
+      "lastWriteTimeUtcTicks": 639315993649774753
+    },
+    "arm64-v8a/Microsoft.Maui.Controls.pdb": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Controls.pdb",
+      "size": 926400,
+      "lastWriteTimeUtcTicks": 639315993650938718
+    },
+    "arm64-v8a/Microsoft.Maui.Controls.Xaml.pdb": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Controls.Xaml.pdb",
+      "size": 69620,
+      "lastWriteTimeUtcTicks": 639315993651043834
+    },
+    "arm64-v8a/Microsoft.Maui.pdb": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.pdb",
+      "size": 463760,
+      "lastWriteTimeUtcTicks": 639315993651434327
+    },
+    "arm64-v8a/Microsoft.Maui.Essentials.pdb": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Essentials.pdb",
+      "size": 208692,
+      "lastWriteTimeUtcTicks": 639315993651649858
+    },
+    "arm64-v8a/Microsoft.Maui.Graphics.pdb": {
+      "relativePath": "arm64-v8a/Microsoft.Maui.Graphics.pdb",
+      "size": 96660,
+      "lastWriteTimeUtcTicks": 639315993651689957
+    },
+    "arm64-v8a/SkiaSharp.pdb": {
+      "relativePath": "arm64-v8a/SkiaSharp.pdb",
+      "size": 209676,
+      "lastWriteTimeUtcTicks": 639315993651739954
+    },
+    "arm64-v8a/Xamarin.Android.Glide.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.pdb",
+      "size": 1075984,
+      "lastWriteTimeUtcTicks": 639315993652138136
+    },
+    "arm64-v8a/Xamarin.Android.Glide.Annotations.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.Annotations.pdb",
+      "size": 12784,
+      "lastWriteTimeUtcTicks": 639315993652268358
+    },
+    "arm64-v8a/Xamarin.Android.Glide.DiskLruCache.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.DiskLruCache.pdb",
+      "size": 20004,
+      "lastWriteTimeUtcTicks": 639315993652308358
+    },
+    "arm64-v8a/Xamarin.Android.Glide.GifDecoder.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Android.Glide.GifDecoder.pdb",
+      "size": 47444,
+      "lastWriteTimeUtcTicks": 639315993652338361
+    },
+    "arm64-v8a/Xamarin.AndroidX.Activity.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Activity.pdb",
+      "size": 170504,
+      "lastWriteTimeUtcTicks": 639315993652573734
+    },
+    "arm64-v8a/Xamarin.AndroidX.Activity.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Activity.Ktx.pdb",
+      "size": 16076,
+      "lastWriteTimeUtcTicks": 639315993652613732
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.pdb",
+      "size": 12952,
+      "lastWriteTimeUtcTicks": 639315993652633734
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.Experimental.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.Experimental.pdb",
+      "size": 32768,
+      "lastWriteTimeUtcTicks": 639315993652659100
+    },
+    "arm64-v8a/Xamarin.AndroidX.Annotation.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Annotation.Jvm.pdb",
+      "size": 244472,
+      "lastWriteTimeUtcTicks": 639315993652719156
+    },
+    "arm64-v8a/Xamarin.AndroidX.AppCompat.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.AppCompat.pdb",
+      "size": 983760,
+      "lastWriteTimeUtcTicks": 639315993653251716
+    },
+    "arm64-v8a/Xamarin.AndroidX.AppCompat.AppCompatResources.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.AppCompat.AppCompatResources.pdb",
+      "size": 79364,
+      "lastWriteTimeUtcTicks": 639315993653331788
+    },
+    "arm64-v8a/Xamarin.AndroidX.Arch.Core.Common.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Arch.Core.Common.pdb",
+      "size": 30264,
+      "lastWriteTimeUtcTicks": 639315993653406936
+    },
+    "arm64-v8a/Xamarin.AndroidX.Arch.Core.Runtime.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Arch.Core.Runtime.pdb",
+      "size": 25444,
+      "lastWriteTimeUtcTicks": 639315993653436930
+    },
+    "arm64-v8a/Xamarin.AndroidX.Biometric.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Biometric.pdb",
+      "size": 46696,
+      "lastWriteTimeUtcTicks": 639315993653472017
+    },
+    "arm64-v8a/Xamarin.AndroidX.Browser.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Browser.pdb",
+      "size": 397916,
+      "lastWriteTimeUtcTicks": 639315993653522021
+    },
+    "arm64-v8a/Xamarin.AndroidX.CardView.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CardView.pdb",
+      "size": 27128,
+      "lastWriteTimeUtcTicks": 639315993653586757
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.pdb",
+      "size": 13228,
+      "lastWriteTimeUtcTicks": 639315993653606750
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.Jvm.pdb",
+      "size": 540300,
+      "lastWriteTimeUtcTicks": 639315993653702018
+    },
+    "arm64-v8a/Xamarin.AndroidX.Collection.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Collection.Ktx.pdb",
+      "size": 13080,
+      "lastWriteTimeUtcTicks": 639315993653742024
+    },
+    "arm64-v8a/Xamarin.AndroidX.Concurrent.Futures.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Concurrent.Futures.pdb",
+      "size": 30028,
+      "lastWriteTimeUtcTicks": 639315993653777187
+    },
+    "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.pdb",
+      "size": 548208,
+      "lastWriteTimeUtcTicks": 639315993653967377
+    },
+    "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.Core.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ConstraintLayout.Core.pdb",
+      "size": 1091412,
+      "lastWriteTimeUtcTicks": 639315993654052424
+    },
+    "arm64-v8a/Xamarin.AndroidX.CoordinatorLayout.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CoordinatorLayout.pdb",
+      "size": 69352,
+      "lastWriteTimeUtcTicks": 639315993654132851
+    },
+    "arm64-v8a/Xamarin.AndroidX.Core.Core.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Core.Core.Ktx.pdb",
+      "size": 14484,
+      "lastWriteTimeUtcTicks": 639315993655784096
+    },
+    "arm64-v8a/Xamarin.AndroidX.Core.ViewTree.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Core.ViewTree.pdb",
+      "size": 16468,
+      "lastWriteTimeUtcTicks": 639315993655804100
+    },
+    "arm64-v8a/Xamarin.AndroidX.Credentials.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Credentials.pdb",
+      "size": 503204,
+      "lastWriteTimeUtcTicks": 639315993655849136
+    },
+    "arm64-v8a/Xamarin.AndroidX.CursorAdapter.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CursorAdapter.pdb",
+      "size": 47024,
+      "lastWriteTimeUtcTicks": 639315993655919213
+    },
+    "arm64-v8a/Xamarin.AndroidX.CustomView.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CustomView.pdb",
+      "size": 53948,
+      "lastWriteTimeUtcTicks": 639315993655949217
+    },
+    "arm64-v8a/Xamarin.AndroidX.CustomView.PoolingContainer.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.CustomView.PoolingContainer.pdb",
+      "size": 21784,
+      "lastWriteTimeUtcTicks": 639315993655980601
+    },
+    "arm64-v8a/Xamarin.AndroidX.DrawerLayout.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.DrawerLayout.pdb",
+      "size": 45712,
+      "lastWriteTimeUtcTicks": 639315993656074011
+    },
+    "arm64-v8a/Xamarin.AndroidX.DynamicAnimation.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.DynamicAnimation.pdb",
+      "size": 58064,
+      "lastWriteTimeUtcTicks": 639315993656104022
+    },
+    "arm64-v8a/Xamarin.AndroidX.Emoji2.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Emoji2.pdb",
+      "size": 236508,
+      "lastWriteTimeUtcTicks": 639315993656189145
+    },
+    "arm64-v8a/Xamarin.AndroidX.Emoji2.ViewsHelper.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Emoji2.ViewsHelper.pdb",
+      "size": 23224,
+      "lastWriteTimeUtcTicks": 639315993656229133
+    },
+    "arm64-v8a/Xamarin.AndroidX.ExifInterface.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ExifInterface.pdb",
+      "size": 41860,
+      "lastWriteTimeUtcTicks": 639315993656249146
+    },
+    "arm64-v8a/Xamarin.AndroidX.Fragment.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Fragment.pdb",
+      "size": 276076,
+      "lastWriteTimeUtcTicks": 639315993656309682
+    },
+    "arm64-v8a/Xamarin.AndroidX.Fragment.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Fragment.Ktx.pdb",
+      "size": 27660,
+      "lastWriteTimeUtcTicks": 639315993656349678
+    },
+    "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.pdb",
+      "size": 14628,
+      "lastWriteTimeUtcTicks": 639315993656364762
+    },
+    "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Graphics.Shapes.Android.pdb",
+      "size": 85876,
+      "lastWriteTimeUtcTicks": 639315993656394825
+    },
+    "arm64-v8a/Xamarin.AndroidX.Interpolator.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Interpolator.pdb",
+      "size": 23160,
+      "lastWriteTimeUtcTicks": 639315993656424757
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.pdb",
+      "size": 13380,
+      "lastWriteTimeUtcTicks": 639315993656449836
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Common.Jvm.pdb",
+      "size": 63336,
+      "lastWriteTimeUtcTicks": 639315993656499904
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.pdb",
+      "size": 34076,
+      "lastWriteTimeUtcTicks": 639315993656590018
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.pdb",
+      "size": 30180,
+      "lastWriteTimeUtcTicks": 639315993656609998
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.pdb",
+      "size": 13576,
+      "lastWriteTimeUtcTicks": 639315993656640008
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Process.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Process.pdb",
+      "size": 19948,
+      "lastWriteTimeUtcTicks": 639315993656665104
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.pdb",
+      "size": 14172,
+      "lastWriteTimeUtcTicks": 639315993656685109
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Android.pdb",
+      "size": 44704,
+      "lastWriteTimeUtcTicks": 639315993656705107
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.pdb",
+      "size": 14348,
+      "lastWriteTimeUtcTicks": 639315993656735107
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.pdb",
+      "size": 14120,
+      "lastWriteTimeUtcTicks": 639315993656750144
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.pdb",
+      "size": 13748,
+      "lastWriteTimeUtcTicks": 639315993656770188
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Android.pdb",
+      "size": 83180,
+      "lastWriteTimeUtcTicks": 639315993656800197
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.pdb",
+      "size": 13736,
+      "lastWriteTimeUtcTicks": 639315993656840197
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.pdb",
+      "size": 15280,
+      "lastWriteTimeUtcTicks": 639315993656862467
+    },
+    "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.pdb",
+      "size": 61108,
+      "lastWriteTimeUtcTicks": 639315993656882529
+    },
+    "arm64-v8a/Xamarin.AndroidX.Loader.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Loader.pdb",
+      "size": 54576,
+      "lastWriteTimeUtcTicks": 639315993656922528
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Common.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Common.pdb",
+      "size": 15384,
+      "lastWriteTimeUtcTicks": 639315993656942530
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Common.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Common.Android.pdb",
+      "size": 221076,
+      "lastWriteTimeUtcTicks": 639315993657037682
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Fragment.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Fragment.pdb",
+      "size": 54236,
+      "lastWriteTimeUtcTicks": 639315993657112840
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.pdb",
+      "size": 16220,
+      "lastWriteTimeUtcTicks": 639315993657142838
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.Runtime.Android.pdb",
+      "size": 102912,
+      "lastWriteTimeUtcTicks": 639315993657174505
+    },
+    "arm64-v8a/Xamarin.AndroidX.Navigation.UI.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Navigation.UI.pdb",
+      "size": 54208,
+      "lastWriteTimeUtcTicks": 639315993657214504
+    },
+    "arm64-v8a/Xamarin.AndroidX.NavigationEvent.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.NavigationEvent.pdb",
+      "size": 13824,
+      "lastWriteTimeUtcTicks": 639315993657234524
+    },
+    "arm64-v8a/Xamarin.AndroidX.NavigationEvent.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.NavigationEvent.Android.pdb",
+      "size": 70052,
+      "lastWriteTimeUtcTicks": 639315993657269611
+    },
+    "arm64-v8a/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.pdb",
+      "size": 40692,
+      "lastWriteTimeUtcTicks": 639315993657309616
+    },
+    "arm64-v8a/Xamarin.AndroidX.RecyclerView.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.RecyclerView.pdb",
+      "size": 433480,
+      "lastWriteTimeUtcTicks": 639315993657374690
+    },
+    "arm64-v8a/Xamarin.AndroidX.ResourceInspection.Annotation.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ResourceInspection.Annotation.pdb",
+      "size": 24408,
+      "lastWriteTimeUtcTicks": 639315993657424681
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.pdb",
+      "size": 14984,
+      "lastWriteTimeUtcTicks": 639315993657449725
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Android.pdb",
+      "size": 92976,
+      "lastWriteTimeUtcTicks": 639315993657479823
+    },
+    "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Ktx.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SavedState.SavedState.Ktx.pdb",
+      "size": 14964,
+      "lastWriteTimeUtcTicks": 639315993657519827
+    },
+    "arm64-v8a/Xamarin.AndroidX.Security.SecurityCrypto.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Security.SecurityCrypto.pdb",
+      "size": 37312,
+      "lastWriteTimeUtcTicks": 639315993657539832
+    },
+    "arm64-v8a/Xamarin.AndroidX.SlidingPaneLayout.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SlidingPaneLayout.pdb",
+      "size": 36932,
+      "lastWriteTimeUtcTicks": 639315993657622760
+    },
+    "arm64-v8a/Xamarin.AndroidX.Startup.StartupRuntime.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Startup.StartupRuntime.pdb",
+      "size": 27440,
+      "lastWriteTimeUtcTicks": 639315993657652722
+    },
+    "arm64-v8a/Xamarin.AndroidX.SwipeRefreshLayout.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.SwipeRefreshLayout.pdb",
+      "size": 53244,
+      "lastWriteTimeUtcTicks": 639315993657705168
+    },
+    "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.pdb",
+      "size": 12968,
+      "lastWriteTimeUtcTicks": 639315993657725164
+    },
+    "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Tracing.Tracing.Android.pdb",
+      "size": 20352,
+      "lastWriteTimeUtcTicks": 639315993657750213
+    },
+    "arm64-v8a/Xamarin.AndroidX.Transition.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Transition.pdb",
+      "size": 158712,
+      "lastWriteTimeUtcTicks": 639315993657790261
+    },
+    "arm64-v8a/Xamarin.AndroidX.VectorDrawable.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VectorDrawable.pdb",
+      "size": 29180,
+      "lastWriteTimeUtcTicks": 639315993657820262
+    },
+    "arm64-v8a/Xamarin.AndroidX.VectorDrawable.Animated.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VectorDrawable.Animated.pdb",
+      "size": 40744,
+      "lastWriteTimeUtcTicks": 639315993657855298
+    },
+    "arm64-v8a/Xamarin.AndroidX.VersionedParcelable.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.VersionedParcelable.pdb",
+      "size": 92572,
+      "lastWriteTimeUtcTicks": 639315993657885399
+    },
+    "arm64-v8a/Xamarin.AndroidX.ViewPager.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ViewPager.pdb",
+      "size": 66560,
+      "lastWriteTimeUtcTicks": 639315993657925385
+    },
+    "arm64-v8a/Xamarin.AndroidX.ViewPager2.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.ViewPager2.pdb",
+      "size": 57996,
+      "lastWriteTimeUtcTicks": 639315993657960491
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.pdb",
+      "size": 231976,
+      "lastWriteTimeUtcTicks": 639315993658085678
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.pdb",
+      "size": 13064,
+      "lastWriteTimeUtcTicks": 639315993658135624
+    },
+    "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.AndroidX.Window.WindowCore.Jvm.pdb",
+      "size": 28820,
+      "lastWriteTimeUtcTicks": 639315993658170721
+    },
+    "arm64-v8a/Xamarin.Google.Android.Material.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Google.Android.Material.pdb",
+      "size": 2446196,
+      "lastWriteTimeUtcTicks": 639315993658952359
+    },
+    "arm64-v8a/Jsr305Binding.pdb": {
+      "relativePath": "arm64-v8a/Jsr305Binding.pdb",
+      "size": 116456,
+      "lastWriteTimeUtcTicks": 639315993659212173
+    },
+    "arm64-v8a/Xamarin.Google.ErrorProne.Annotations.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Google.ErrorProne.Annotations.pdb",
+      "size": 111120,
+      "lastWriteTimeUtcTicks": 639315993661962369
+    },
+    "arm64-v8a/Xamarin.Google.Guava.ListenableFuture.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Google.Guava.ListenableFuture.pdb",
+      "size": 19164,
+      "lastWriteTimeUtcTicks": 639315993662002328
+    },
+    "arm64-v8a/Xamarin.Jetbrains.Annotations.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.Jetbrains.Annotations.pdb",
+      "size": 153488,
+      "lastWriteTimeUtcTicks": 639315993662052329
+    },
+    "arm64-v8a/Xamarin.JSpecify.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.JSpecify.pdb",
+      "size": 26448,
+      "lastWriteTimeUtcTicks": 639315993662107393
+    },
+    "arm64-v8a/Xamarin.KotlinX.AtomicFU.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.AtomicFU.pdb",
+      "size": 12940,
+      "lastWriteTimeUtcTicks": 639315993663336574
+    },
+    "arm64-v8a/Xamarin.KotlinX.AtomicFU.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.AtomicFU.Jvm.pdb",
+      "size": 65288,
+      "lastWriteTimeUtcTicks": 639315993663374559
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Android.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Android.pdb",
+      "size": 21784,
+      "lastWriteTimeUtcTicks": 639315993663404548
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.pdb",
+      "size": 12996,
+      "lastWriteTimeUtcTicks": 639315993663424537
+    },
+    "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Coroutines.Core.Jvm.pdb",
+      "size": 509372,
+      "lastWriteTimeUtcTicks": 639315993663539746
+    },
+    "arm64-v8a/Xamarin.KotlinX.Serialization.Core.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Serialization.Core.pdb",
+      "size": 13012,
+      "lastWriteTimeUtcTicks": 639315993663634532
+    },
+    "arm64-v8a/Xamarin.KotlinX.Serialization.Core.Jvm.pdb": {
+      "relativePath": "arm64-v8a/Xamarin.KotlinX.Serialization.Core.Jvm.pdb",
+      "size": 258400,
+      "lastWriteTimeUtcTicks": 639315993663669625
+    },
+    "arm64-v8a/environment": {
+      "relativePath": "arm64-v8a/environment",
+      "size": 362,
+      "lastWriteTimeUtcTicks": 639315993664502259
+    }
+  }
+}

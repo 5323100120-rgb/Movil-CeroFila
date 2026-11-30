@@ -1,0 +1,12 @@
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\bin\Debug\net11.0\FilaCero.Domain.deps.json
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\bin\Debug\net11.0\FilaCero.Domain.dll
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\bin\Debug\net11.0\FilaCero.Domain.pdb
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.AssemblyInfoInputs.cache
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.AssemblyInfo.cs
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.dll
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\refint\FilaCero.Domain.dll
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.Domain.pdb
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\ref\FilaCero.Domain.dll
+C:\Users\Jesus\Downloads\FilaCero_Movil_Tema_Claro\FilaCero_Movil\src\FilaCero.Domain\obj\Debug\net11.0\FilaCero.4122FA30.Up2Date

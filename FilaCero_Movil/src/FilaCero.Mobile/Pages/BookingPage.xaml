@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.BookingPage" Title="Agendar cita" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20,22" Spacing="16">
+      <VerticalStackLayout Spacing="5">
+        <Label Text="PANEL DEL PACIENTE" Style="{StaticResource Eyebrow}"/>
+        <Label Text="Agendar cita" Style="{StaticResource BigTitle}"/>
+        <Label Text="Selecciona una sucursal, fecha y horario disponible."
+               Style="{StaticResource SubText}"/>
+      </VerticalStackLayout>
+      <VerticalStackLayout x:Name="PatientContent" Spacing="16">
+        <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="18">
+          <VerticalStackLayout Spacing="12">
+            <Label Text="AGENDAR UNA CITA" Style="{StaticResource Eyebrow}"/>
+            <Label Text="Selecciona dónde y cuándo acudir" Style="{StaticResource SectionTitle}" />
+            <Label Text="Sucursal" Style="{StaticResource FieldLabel}" />
+            <Picker x:Name="BranchPicker" Title="Elige una sucursal" SelectedIndexChanged="OnBranchChanged"/>
+            <Label x:Name="BranchDescription" Text="Cargando sucursales..." Style="{StaticResource SubText}"/>
+            <Label Text="Fecha" Style="{StaticResource FieldLabel}" />
+            <Border BackgroundColor="#F7FAFB" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 10" Padding="8,2">
+              <DatePicker x:Name="BookingDate" Format="dd/MM/yyyy" DateSelected="OnDateChanged"
+                          MinimumDate="2026-01-01" MaximumDate="2035-12-31" HeightRequest="46" />
+            </Border>
+            <Label Text="Horarios disponibles" Style="{StaticResource FieldLabel}" />
+            <Label x:Name="SlotsInfo" Text="Selecciona una sucursal para consultar horarios." Style="{StaticResource SubText}" />
+            <FlexLayout x:Name="SlotsContainer" Wrap="Wrap" Direction="Row" AlignItems="Start" JustifyContent="Start"/>
+            <Button x:Name="BookButton" Text="Confirmar cita" Clicked="BookClicked" IsEnabled="False" />
+          </VerticalStackLayout>
+        </Border>
+      </VerticalStackLayout>
+      <Label Text="Las citas, horarios y estados provienen de tu API .NET. Solo muestra horarios que estén disponibles."
+             Style="{StaticResource SubText}" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

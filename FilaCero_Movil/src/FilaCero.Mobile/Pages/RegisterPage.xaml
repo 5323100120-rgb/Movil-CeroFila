@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.RegisterPage" Title="Acceso" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="22,30,22,24" Spacing="20" MaximumWidthRequest="540">
+      <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" BackgroundColor="#E1F4F5" Padding="24,28">
+        <VerticalStackLayout Spacing="10">
+          <Border BackgroundColor="#087E87" StrokeThickness="0" StrokeShape="RoundRectangle 15" WidthRequest="58" HeightRequest="58" HorizontalOptions="Start">
+            <Label Text="FC" TextColor="White" FontSize="23" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+          </Border>
+          <Label Text="FilaCero" FontSize="30" FontAttributes="Bold" TextColor="{StaticResource Ink}"/>
+          <Label Text="Tu salud, sin filas." TextColor="{StaticResource Deep}" FontSize="15"/>
+          <Label Text="Organiza tus citas y lleva tu comprobante contigo." TextColor="{StaticResource Muted}" FontSize="13"/>
+        </VerticalStackLayout>
+      </Border>
+      <Border x:Name="AuthCard" BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 24" Padding="20">
+        <VerticalStackLayout Spacing="12">
+          <Label x:Name="HeaderLabel" Text="Bienvenido de nuevo" Style="{StaticResource BigTitle}" FontSize="25"/>
+          <Label x:Name="SubtitleLabel" Text="Inicia sesión para consultar tus citas." Style="{StaticResource SubText}"/>
+          <VerticalStackLayout x:Name="RegisterFields" Spacing="7" IsVisible="False">
+            <Label Text="Nombre y apellidos" Style="{StaticResource FieldLabel}"/>
+            <Border Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="10,0"><Entry x:Name="NameEntry" Placeholder="Nombre completo" MaxLength="100" ReturnType="Next"/></Border>
+            <Label x:Name="NameError" TextColor="{StaticResource Danger}" FontSize="12" IsVisible="False"/>
+            <Label Text="Teléfono (opcional)" Style="{StaticResource FieldLabel}"/>
+            <Border Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="10,0"><Entry x:Name="PhoneEntry" Placeholder="6441234567" Keyboard="Telephone" MaxLength="10" ReturnType="Next"/></Border>
+            <Label x:Name="PhoneError" TextColor="{StaticResource Danger}" FontSize="12" IsVisible="False"/>
+          </VerticalStackLayout>
+          <Label Text="Correo electrónico" Style="{StaticResource FieldLabel}"/>
+          <Border Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="10,0"><Entry x:Name="EmailEntry" Placeholder="correo@ejemplo.com" Keyboard="Email" MaxLength="150" ReturnType="Next"/></Border>
+          <Label x:Name="EmailError" TextColor="{StaticResource Danger}" FontSize="12" IsVisible="False"/>
+          <Label Text="Contraseña" Style="{StaticResource FieldLabel}"/>
+          <Border Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="10,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+              <Entry x:Name="PasswordEntry" Placeholder="Tu contraseña" IsPassword="True"/>
+              <Button x:Name="PasswordToggle" Grid.Column="1" Text="Ver" Style="{StaticResource GhostButton}" Clicked="TogglePassword" HeightRequest="36" VerticalOptions="Center" Padding="12,0"/>
+            </Grid>
+          </Border>
+          <Label x:Name="PasswordError" TextColor="{StaticResource Danger}" FontSize="12" IsVisible="False"/>
+          <VerticalStackLayout x:Name="ConfirmationFields" Spacing="7" IsVisible="False">
+            <Label Text="Confirma tu contraseña" Style="{StaticResource FieldLabel}"/>
+            <Border Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 12" Padding="10,0"><Entry x:Name="ConfirmEntry" Placeholder="Repite tu contraseña" IsPassword="True"/></Border>
+            <Label x:Name="ConfirmError" TextColor="{StaticResource Danger}" FontSize="12" IsVisible="False"/>
+            <Label x:Name="RegistrationHint" Text="Usa al menos 8 caracteres, una letra y un número. No pedimos CURP ni NSS." Style="{StaticResource SubText}"/>
+          </VerticalStackLayout>
+          <Label x:Name="FormError" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False"/>
+          <Button x:Name="AuthButton" IsEnabled="False" Text="Iniciar sesión" Clicked="SubmitClicked" HeightRequest="54" FontSize="15" Margin="0,6,0,0"/>
+          <ActivityIndicator x:Name="AuthSpinner" IsVisible="False" Color="{StaticResource Teal}" HeightRequest="30"/>
+          <BoxView HeightRequest="1" Color="{StaticResource Line}"/>
+          <Label x:Name="SwitchHint" Text="¿Todavía no tienes cuenta?" HorizontalTextAlignment="Center" Style="{StaticResource SubText}"/>
+          <Button x:Name="RegisterModeButton" Text="Crear una cuenta" Style="{StaticResource OutlineButton}" Clicked="ShowRegistration"/>
+          <Button x:Name="LoginModeButton" Text="Volver a iniciar sesión" Style="{StaticResource OutlineButton}" Clicked="ShowLogin" IsVisible="False"/>
+        </VerticalStackLayout>
+      </Border>
+      <Label Text="Acceso exclusivo para pacientes · FilaCero" Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.SettingsPage" Title="Configuración" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="17">
+      <VerticalStackLayout Spacing="4">
+        <Label Text="CONFIGURACIÓN" Style="{StaticResource Eyebrow}"/>
+        <Label Text="Ajustes" Style="{StaticResource BigTitle}"/>
+        <Label Text="Estado de conexión con FilaCero.Api." Style="{StaticResource SubText}"/>
+      </VerticalStackLayout>
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="18">
+        <VerticalStackLayout Spacing="11">
+          <Label Text="Conexión con PostgreSQL vía API" Style="{StaticResource SectionTitle}"/>
+          <Label x:Name="ServerLabel" Text="Servidor no configurado" Style="{StaticResource SubText}"/>
+          <Label x:Name="HealthLabel" Text="Presiona Comprobar conexión." Style="{StaticResource SubText}"/>
+          <Button x:Name="CheckButton" Text="Comprobar conexión" Clicked="CheckClicked" Style="{StaticResource OutlineButton}"/>
+        </VerticalStackLayout>
+      </Border>
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="18">
+        <VerticalStackLayout Spacing="11">
+          <Label Text="Recordatorios de citas" Style="{StaticResource SectionTitle}"/>
+          <Label Text="Te avisaremos una hora antes de tus citas agendadas. Se requiere autorizar notificaciones en tu teléfono." Style="{StaticResource SubText}"/>
+          <Label x:Name="ReminderStatusLabel" Text="Permiso sin verificar" Style="{StaticResource SubText}"/>
+          <Button x:Name="AllowReminderButton" Text="Activar recordatorios" Clicked="EnableRemindersClicked" Style="{StaticResource OutlineButton}"/>
+        </VerticalStackLayout>
+      </Border>
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 19" Padding="18">
+        <VerticalStackLayout Spacing="11">
+          <Label Text="Sesión en este dispositivo" Style="{StaticResource SectionTitle}"/>
+          <Label x:Name="SessionLabel" Text="Sin sesión" Style="{StaticResource SubText}"/>
+          <Button Text="Cerrar sesión" Clicked="LogoutClicked" Style="{StaticResource DangerButton}"/>
+          <Button Text="Cerrar ajustes" Clicked="CloseClicked" Style="{StaticResource GhostButton}"/>
+        </VerticalStackLayout>
+      </Border>
+      <Label Text="La aplicación solo se conecta a la API HTTPS publicada. Los administradores acceden únicamente desde la PWA."
+             Style="{StaticResource SubText}" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FilaCero.Mobile</name>
+    </assembly>
+    <members>
+        <member name="T:FilaCero.Mobile.MainTabsPage">
+            <summary>Las cuatro secciones principales de la PWA adaptadas a navegación nativa.</summary>
+        </member>
+        <member name="T:FilaCero.Mobile.Notifications.AppointmentReminders">
+            <summary>Recordatorios locales por cita confirmada (no requieren servidor de notificaciones).</summary>
+        </member>
+        <member name="M:FilaCero.Mobile.Notifications.AppointmentReminders.#ctor(FilaCero.Mobile.Notifications.INotificationScheduler)">
+            <summary>Recordatorios locales por cita confirmada (no requieren servidor de notificaciones).</summary>
+        </member>
+        <member name="T:FilaCero.Mobile.Notifications.AndroidReminderScheduler">
+            <summary>Alarma Android persistente al cerrar la app. Reprogramada al reiniciar el equipo.</summary>
+        </member>
+        <member name="T:FilaCero.Mobile.Services.ApiConfiguration">
+            <summary>La app solo usa una API pública HTTPS, nunca direcciones de la PC.</summary>
+        </member>
+        <member name="T:FilaCero.Mobile.Services.AppState">
+            <summary>Cliente exclusivamente para cuentas con rol usuario; no carga pantallas admin.</summary>
+        </member>
+        <member name="M:FilaCero.Mobile.Services.AppState.#ctor(FilaCero.Mobile.Notifications.AppointmentReminders)">
+            <summary>Cliente exclusivamente para cuentas con rol usuario; no carga pantallas admin.</summary>
+        </member>
+        <member name="T:FilaCero.Mobile.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

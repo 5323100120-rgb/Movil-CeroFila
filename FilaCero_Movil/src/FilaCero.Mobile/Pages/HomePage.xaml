@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.Pages.HomePage" Title="Inicio" BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <VerticalStackLayout Padding="20,22" Spacing="18">
+      <Grid ColumnDefinitions="*,Auto">
+        <VerticalStackLayout Spacing="0">
+          <Label Text="CLÍNICA DIGITAL" Style="{StaticResource Eyebrow}" />
+          <Label FontSize="30" FontAttributes="Bold">
+            <Label.FormattedText><FormattedString>
+              <Span Text="Fila" TextColor="#122B42"/><Span Text="Cero" TextColor="#087E87"/>
+            </FormattedString></Label.FormattedText>
+          </Label>
+        </VerticalStackLayout>
+        <Border Grid.Column="1" BackgroundColor="{StaticResource Mint}" StrokeThickness="0"
+                StrokeShape="RoundRectangle 15" Padding="12,7" VerticalOptions="Center">
+          <Label x:Name="ConnectionLabel" Text="● SIN VERIFICAR" TextColor="{StaticResource Deep}"
+                 FontSize="10" FontAttributes="Bold"/>
+        </Border>
+      </Grid>
+
+      <VerticalStackLayout Spacing="4">
+        <Label x:Name="GreetingLabel" Text="Tu salud, mejor organizada" Style="{StaticResource BigTitle}" />
+        <Label x:Name="SubtitleLabel" Text="Organiza tus visitas de forma más rápida y cómoda." Style="{StaticResource SubText}" />
+      </VerticalStackLayout>
+
+      <Border StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="21,24">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E6F7F7" Offset="0"/>
+            <GradientStop Color="#D5EEF3" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <VerticalStackLayout Spacing="12">
+          <Label Text="✦  ATENCIÓN MÁS SIMPLE" TextColor="{StaticResource Deep}" FontAttributes="Bold" FontSize="11" />
+          <Label Text="Tu próxima consulta,&#10;sin complicaciones." TextColor="{StaticResource Ink}"
+                 FontSize="25" FontAttributes="Bold" LineHeight="1.12"/>
+          <Label x:Name="HeroStatus" Text="Selecciona una sucursal, reserva horario y consulta tus citas."
+                 TextColor="{StaticResource Muted}" FontSize="13"/>
+          <Button Text="Agendar una cita" BackgroundColor="{StaticResource Teal}" TextColor="White"
+                  Clicked="OpenBooking" Margin="0,9,0,0"/>
+        </VerticalStackLayout>
+      </Border>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+        <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 17" Padding="16">
+          <VerticalStackLayout Spacing="5">
+            <Label Text="MIS CITAS" Style="{StaticResource Eyebrow}"/>
+            <Label x:Name="AppointmentCount" Text="0" FontSize="30" FontAttributes="Bold"/>
+            <Label Text="Registradas en mi cuenta" Style="{StaticResource SubText}"/>
+          </VerticalStackLayout>
+        </Border>
+        <Border Grid.Column="1" BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 17" Padding="16">
+          <VerticalStackLayout Spacing="5">
+            <Label Text="PRÓXIMA VISITA" Style="{StaticResource Eyebrow}"/>
+            <Label x:Name="NextAppointment" Text="—" FontSize="17" FontAttributes="Bold"/>
+            <Label x:Name="NextAppointmentHint" Text="Sin citas próximas" Style="{StaticResource SubText}"/>
+          </VerticalStackLayout>
+        </Border>
+      </Grid>
+
+      <Border BackgroundColor="White" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 18" Padding="18">
+        <VerticalStackLayout Spacing="11">
+          <Label Text="Todo en un solo lugar" Style="{StaticResource SectionTitle}"/>
+          <Label Text="✓  Encuentra horarios disponibles en sucursales."/>
+          <Label Text="✓  Consulta, cancela y administra tus citas."/>
+          <Label Text="✓  Completa el triaje y muestra tu folio QR."/>
+          <Button Text="Ver mis citas" Style="{StaticResource OutlineButton}" Clicked="OpenAppointments" />
+          <Button Text="Ver citas y folios QR" Style="{StaticResource GhostButton}" Clicked="OpenFolio" />
+          <Button Text="Clínicas cercanas en Google Maps" Style="{StaticResource GhostButton}" Clicked="OpenMaps" />
+          <Button Text="Configuración" Style="{StaticResource GhostButton}" Clicked="OpenSettings" />
+        </VerticalStackLayout>
+      </Border>
+      <Label x:Name="NoticeLabel" Style="{StaticResource SubText}"/>
+      <Label Text="Prototipo académico · No usar datos reales de pacientes ni sustituir atención médica."
+             Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

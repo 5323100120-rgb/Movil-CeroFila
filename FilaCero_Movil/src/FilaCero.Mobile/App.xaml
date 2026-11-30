@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FilaCero.Mobile.App">
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Paleta y composición de la PWA FilaCero (tarjetas, bordes, teal y navy). -->
+      <Color x:Key="Ink">#122B42</Color>
+      <Color x:Key="Muted">#52677B</Color>
+      <Color x:Key="Teal">#087E87</Color>
+      <Color x:Key="Deep">#076B74</Color>
+      <Color x:Key="Mint">#E8F8F7</Color>
+      <Color x:Key="Line">#DCE8ED</Color>
+      <Color x:Key="Canvas">#F2F8FA</Color>
+      <Color x:Key="Amber">#A26E11</Color>
+      <Color x:Key="Danger">#C64952</Color>
+      <Color x:Key="Surface">#FFFFFF</Color>
+      <Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="{StaticResource Canvas}" /></Style>
+      <Style TargetType="Label">
+        <Setter Property="FontSize" Value="14"/><Setter Property="TextColor" Value="{StaticResource Ink}"/>
+      </Style>
+      <Style x:Key="BigTitle" TargetType="Label">
+        <Setter Property="FontSize" Value="29"/><Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/>
+      </Style>
+      <Style x:Key="SectionTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/><Setter Property="FontSize" Value="18"/><Setter Property="FontAttributes" Value="Bold"/>
+      </Style>
+      <Style x:Key="SubText" TargetType="Label">
+        <Setter Property="FontSize" Value="13"/><Setter Property="TextColor" Value="{StaticResource Muted}"/>
+      </Style>
+      <Style x:Key="Eyebrow" TargetType="Label">
+        <Setter Property="FontSize" Value="11"/><Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="CharacterSpacing" Value="1.0"/><Setter Property="TextColor" Value="{StaticResource Teal}"/>
+      </Style>
+      <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/><Setter Property="FontSize" Value="13"/><Setter Property="FontAttributes" Value="Bold"/>
+      </Style>
+      <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/>
+        <Setter Property="BackgroundColor" Value="#F5FAFC"/>
+        <Setter Property="PlaceholderColor" Value="{StaticResource Muted}"/><Setter Property="HeightRequest" Value="52"/>
+      </Style>
+      <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/>
+        <Setter Property="BackgroundColor" Value="#F5FAFC"/>
+        <Setter Property="TitleColor" Value="{StaticResource Muted}"/><Setter Property="HeightRequest" Value="50"/>
+      </Style>
+      <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/>
+        <Setter Property="BackgroundColor" Value="#F5FAFC"/>
+      </Style>
+      <Style TargetType="Switch"><Setter Property="OnColor" Value="{StaticResource Teal}"/></Style>
+      <Style TargetType="Button">
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Teal}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="CornerRadius" Value="11"/>
+        <Setter Property="HeightRequest" Value="47"/>
+      </Style>
+      <Style x:Key="OutlineButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Deep}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Mint}"/>
+      </Style>
+      <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Ink}"/>
+        <Setter Property="BackgroundColor" Value="White"/>
+        <Setter Property="BorderColor" Value="{StaticResource Line}"/>
+        <Setter Property="BorderWidth" Value="1"/>
+      </Style>
+      <Style x:Key="DangerButton" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Danger}"/>
+        <Setter Property="BackgroundColor" Value="#FFF4F4"/>
+        <Setter Property="BorderColor" Value="#F3D5D9"/>
+        <Setter Property="BorderWidth" Value="1"/>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
