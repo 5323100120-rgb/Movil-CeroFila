@@ -38,11 +38,12 @@ public sealed class IosReminderScheduler : INotificationScheduler
         if (oldIds.Length > 0) Center.RemovePendingNotificationRequests(oldIds);
         foreach (var next in upcoming.OrderBy(x => x.WhenUtc).Take(64))
         {
-            var local = next.WhenUtc.ToLocalTime();
+            var utc = next.WhenUtc.UtcDateTime;
             var calendar = new NSDateComponents
             {
-                Year = local.Year, Month = local.Month, Day = local.Day,
-                Hour = local.Hour, Minute = local.Minute, Second = local.Second
+                TimeZone = NSTimeZone.FromName("UTC"),
+                Year = utc.Year, Month = utc.Month, Day = utc.Day,
+                Hour = utc.Hour, Minute = utc.Minute, Second = utc.Second
             };
             var content = new UNMutableNotificationContent
             {

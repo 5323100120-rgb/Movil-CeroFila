@@ -14,25 +14,41 @@ public sealed class AndroidReminderScheduler : INotificationScheduler
 {
     internal const string ChannelId = "filacero_recordatorios";
     internal const string IdExtra = "reminder_id";
-    internal const string BodyExtra = "reminder_body";
+    internal const string ExactAlarmPermissionChanged = "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED";
     internal const string StoreName = "filacero_reminders_v1";
     internal const string StoreKey = "reminders";
 
     internal static Context Context => AndroidApp.Context;
+    private static AlarmManager Alarm => (AlarmManager)Context.GetSystemService(Context.AlarmService)!;
+    internal static bool CanScheduleExactly =>
+        Build.VERSION.SdkInt < BuildVersionCodes.S || Alarm.CanScheduleExactAlarms();
+
+    internal static void OpenExactAlarmSettings()
+    {
+        var intent = new Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM",
+            Android.Net.Uri.Parse("package:" + Context.PackageName));
+        intent.AddFlags(ActivityFlags.NewTask);
+        Context.StartActivity(intent);
+    }
 
     public Task<bool> HasPermissionAsync() => CheckPermissionAsync();
     private static async Task<bool> CheckPermissionAsync()
     {
-        if (Build.VERSION.SdkInt < BuildVersionCodes.Tiramisu) return true;
-        return await Permissions.CheckStatusAsync<Permissions.PostNotifications>() == PermissionStatus.Granted;
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu &&
+            await Permissions.CheckStatusAsync<Permissions.PostNotifications>() != PermissionStatus.Granted)
+            return false;
+
+        var manager = (NotificationManager)Context.GetSystemService(Context.NotificationService)!;
+        return manager.AreNotificationsEnabled() &&
+            (Build.VERSION.SdkInt < BuildVersionCodes.O ||
+             manager.GetNotificationChannel(ChannelId)?.Importance != NotificationImportance.None);
     }
 
     public async Task<bool> RequestPermissionAsync()
     {
-        if (Build.VERSION.SdkInt < BuildVersionCodes.Tiramisu) return true;
-        var status = await MainThread.InvokeOnMainThreadAsync(
-            () => Permissions.RequestAsync<Permissions.PostNotifications>());
-        return status == PermissionStatus.Granted;
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+            await MainThread.InvokeOnMainThreadAsync(() => Permissions.RequestAsync<Permissions.PostNotifications>());
+        return await CheckPermissionAsync();
     }
 
     internal static List<AppointmentReminder> ReadStored()
@@ -56,23 +72,21 @@ public sealed class AndroidReminderScheduler : INotificationScheduler
         var intent = new Intent(Context, typeof(AppointmentReminderReceiver));
         intent.SetAction("mx.uts.filacero.REMINDER." + reminder.Id);
         intent.PutExtra(IdExtra, reminder.Id);
-        intent.PutExtra(BodyExtra, reminder.Body);
-        // Identificador estable y no negativo: la acción contiene el UUID completo.
-        var requestCode = reminder.Id.GetHashCode(StringComparison.Ordinal) & 0x7fffffff;
-        return PendingIntent.GetBroadcast(Context, requestCode, intent,
+        // La acción identifica la cita incluso cuando Android reinicia el proceso.
+        return PendingIntent.GetBroadcast(Context, 0, intent,
             PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable)!;
     }
 
     internal static void Schedule(AppointmentReminder reminder)
     {
         if (reminder.WhenUtc <= DateTimeOffset.UtcNow) return;
-        var alarm = (AlarmManager)Context.GetSystemService(Context.AlarmService)!;
+        var alarm = Alarm;
         var intent = CreatePendingIntent(reminder);
         var time = reminder.WhenUtc.ToUnixTimeMilliseconds();
         try
         {
             // En Android 12+ la alarma exacta puede requerir autorización adicional.
-            if (Build.VERSION.SdkInt < BuildVersionCodes.S || alarm.CanScheduleExactAlarms())
+            if (CanScheduleExactly)
                 alarm.SetExactAndAllowWhileIdle(AlarmType.RtcWakeup, time, intent);
             else
                 alarm.SetAndAllowWhileIdle(AlarmType.RtcWakeup, time, intent);
@@ -85,24 +99,21 @@ public sealed class AndroidReminderScheduler : INotificationScheduler
 
     internal static void Cancel(AppointmentReminder reminder)
     {
-        var alarm = (AlarmManager)Context.GetSystemService(Context.AlarmService)!;
         var intent = CreatePendingIntent(reminder);
-        alarm.Cancel(intent);
+        Alarm.Cancel(intent);
         intent.Cancel();
     }
 
     public Task ReplaceAsync(IReadOnlyCollection<AppointmentReminder> upcoming)
     {
-        // Diferencial: evita cancelar/programar nuevamente una alerta en cada refresco.
-        var old = ReadStored().ToDictionary(r => r.Id, StringComparer.Ordinal);
-        var current = upcoming.ToDictionary(r => r.Id, StringComparer.Ordinal);
-        foreach (var existing in old.Values)
-            if (!current.TryGetValue(existing.Id, out var newer) || newer != existing)
+        var previous = ReadStored();
+        var current = upcoming.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+        SaveStored(upcoming);
+        foreach (var existing in previous)
+            if (!current.Contains(existing.Id))
                 Cancel(existing);
         foreach (var next in upcoming)
-            if (!old.TryGetValue(next.Id, out var previous) || previous != next)
-                Schedule(next);
-        SaveStored(upcoming);
+            Schedule(next);
         return Task.CompletedTask;
     }
 
@@ -143,7 +154,7 @@ public sealed class AndroidReminderScheduler : INotificationScheduler
             .SetAutoCancel(true)
             .SetContentIntent(openPending)
             .Build();
-        manager.Notify(id.GetHashCode(StringComparison.Ordinal) & 0x7fffffff, notification);
+        manager.Notify(id, 0, notification);
     }
 }
 
@@ -158,7 +169,13 @@ public sealed class AppointmentReminderReceiver : BroadcastReceiver
         // Comprobar que el recordatorio sigue registrado. Si fue cancelado, ignorar.
         var stored = AndroidReminderScheduler.ReadStored();
         var reminder = stored.FirstOrDefault(r => r.Id == id);
-        if (reminder is null) return;
+        if (reminder is null || DateTimeOffset.UtcNow < reminder.WhenUtc) return;
+        if (DateTimeOffset.UtcNow >= reminder.WhenUtc.AddHours(1))
+        {
+            stored.Remove(reminder);
+            AndroidReminderScheduler.SaveStored(stored);
+            return;
+        }
         AndroidReminderScheduler.ShowNotification(context, id, reminder.Body);
         stored.RemoveAll(r => r.Id == id);
         AndroidReminderScheduler.SaveStored(stored);
@@ -166,12 +183,15 @@ public sealed class AppointmentReminderReceiver : BroadcastReceiver
 }
 
 [BroadcastReceiver(Enabled = true, Exported = true)]
-[IntentFilter(new[] { Intent.ActionBootCompleted })]
+[IntentFilter(new[] { Intent.ActionBootCompleted, Intent.ActionMyPackageReplaced, AndroidReminderScheduler.ExactAlarmPermissionChanged })]
 public sealed class AppointmentBootReceiver : BroadcastReceiver
 {
     public override void OnReceive(Context? context, Intent? intent)
     {
-        if (intent?.Action != Intent.ActionBootCompleted) return;
+        if (intent?.Action is not (Intent.ActionBootCompleted or Intent.ActionMyPackageReplaced
+            or AndroidReminderScheduler.ExactAlarmPermissionChanged)) return;
+        if (intent.Action == AndroidReminderScheduler.ExactAlarmPermissionChanged &&
+            !AndroidReminderScheduler.CanScheduleExactly) return;
         foreach (var reminder in AndroidReminderScheduler.ReadStored())
             AndroidReminderScheduler.Schedule(reminder);
     }

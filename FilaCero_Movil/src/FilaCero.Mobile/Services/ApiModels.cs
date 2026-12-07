@@ -10,7 +10,7 @@ public sealed record AutenticacionDto(string Token, DateTimeOffset ExpiraEn, Usu
 public sealed record SucursalDto(string Id, string Nombre, string Ubicacion, string? Descripcion);
 public sealed record DisponibilidadDto(string SucursalId, string Fecha, List<string> Horarios);
 public sealed record RespuestaMensajeDto(string? Mensaje);
-public sealed record NuevaCitaDto(Guid Id, string? Mensaje);
+public sealed record NuevaCitaDto(Guid Id, string? Mensaje, bool? CorreoAceptado = null);
 public sealed record SaludDto(string? Mensaje, string? Estado, string? Aplicacion, string? Version);
 
 public sealed record TriajeDto(

@@ -104,6 +104,14 @@ public sealed class AppState(AppointmentReminders reminders)
         catch (Exception ex) { SetNotice("No se pudieron activar los recordatorios: " + ex.Message); }
     }
 
+    public async Task AddBookedAppointmentAsync(CitaDto appointment)
+    {
+        Appointments = Appointments.Where(a => a.Id != appointment.Id).Prepend(appointment).ToList();
+        SelectedAppointmentId = appointment.Id;
+        Notify();
+        await TryEnableRemindersAsync();
+    }
+
     private async Task SyncRemindersWithoutBlockingAsync()
     {
         try { await reminders.SyncAsync(Appointments); }

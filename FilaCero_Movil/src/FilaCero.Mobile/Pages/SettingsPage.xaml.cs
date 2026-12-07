@@ -44,6 +44,16 @@ public partial class SettingsPage : ContentPage
             bool granted = await _reminders.RequestPermissionAsync();
             if (granted && _state.IsAuthenticated)
                 await _reminders.SyncAsync(_state.Appointments);
+#if ANDROID
+            if (granted && !AndroidReminderScheduler.CanScheduleExactly)
+            {
+                if (await DisplayAlert("Alarmas y recordatorios",
+                    "Autoriza las alarmas exactas de FilaCero para recibir el aviso una hora antes. Sin ese permiso, Android puede retrasarlo.",
+                    "Abrir ajustes", "Ahora no"))
+                    AndroidReminderScheduler.OpenExactAlarmSettings();
+                return;
+            }
+#endif
             await DisplayAlert("Recordatorios", granted
                 ? "Recordatorios habilitados para tus próximas citas (una hora antes)."
                 : "No se concedió el permiso. Habilita las notificaciones para FilaCero en los ajustes del teléfono.", "Aceptar");

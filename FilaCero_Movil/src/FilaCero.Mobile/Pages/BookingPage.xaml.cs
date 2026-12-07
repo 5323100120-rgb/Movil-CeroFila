@@ -1,3 +1,4 @@
+using System.Globalization;
 using FilaCero.Mobile.Services;
 using Microsoft.Maui.Controls.Shapes;
 
@@ -13,6 +14,7 @@ public partial class BookingPage : ContentPage
     private List<string> _slots = [];
     private bool _settingBranch;
     private bool _loadingSlots;
+    private bool _booking;
     private int _slotRequestVersion;
 
     public BookingPage(AppState state, FilaCeroApi api)
@@ -81,7 +83,7 @@ public partial class BookingPage : ContentPage
             button.Clicked += (_, _) => { _selectedTime = slot; RenderSlots(); };
             SlotsContainer.Children.Add(button);
         }
-        BookButton.IsEnabled = !_loadingSlots && _state.IsAuthenticated &&
+        BookButton.IsEnabled = !_booking && !_loadingSlots && _state.IsAuthenticated &&
             !string.IsNullOrWhiteSpace(_branchId) && !string.IsNullOrWhiteSpace(_selectedTime);
     }
 
@@ -132,17 +134,24 @@ public partial class BookingPage : ContentPage
 
     private async void BookClicked(object sender, EventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(_branchId) || string.IsNullOrWhiteSpace(_selectedTime)) return;
+        if (_booking || string.IsNullOrWhiteSpace(_branchId) || string.IsNullOrWhiteSpace(_selectedTime)) return;
+        _booking = true;
         BookButton.IsEnabled = false;
         try
         {
             var day = BookingDate.Date ?? DateTime.Today;
-            var booked = await _api.BookAsync(_branchId, day, _selectedTime);
-            await _state.RefreshAppointmentsAsync(_api);
-            _state.SelectAppointment(booked.Id);
-            // Android 13+/iOS: solicitar permiso después de reservar (acción del usuario).
-            await _state.TryEnableRemindersAsync();
-            await DisplayAlert("Cita confirmada", "Tu cita quedó registrada. Ya puedes consultar su folio y código QR.", "Aceptar");
+            var branchId = _branchId;
+            var branchName = _state.Branches.FirstOrDefault(b => b.Id == branchId)?.Nombre ?? branchId;
+            var time = _selectedTime;
+            var token = _state.SessionToken;
+            var booked = await _api.BookAsync(branchId, day, time);
+            if (_state.SessionToken != token) return;
+            await _state.AddBookedAppointmentAsync(new CitaDto(booked.Id, branchId, branchName,
+                day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), time, "Agendada", DateTimeOffset.UtcNow, null));
+            var confirmation = "Tu cita quedó registrada. Ya puedes consultar su folio y código QR.";
+            if (booked.CorreoAceptado == false)
+                confirmation += "\nNo se pudo confirmar el envío del correo.";
+            await DisplayAlert("Cita confirmada", confirmation, "Aceptar");
             await LoadSlotsAsync();
             (Shell.Current as MainTabsPage)?.GoTo("citas");
         }
@@ -151,7 +160,7 @@ public partial class BookingPage : ContentPage
             await DisplayAlert("No se pudo reservar", ex.Message, "Aceptar");
             await LoadSlotsAsync();
         }
-        finally { RenderSlots(); }
+        finally { _booking = false; RenderSlots(); }
     }
 
 }
