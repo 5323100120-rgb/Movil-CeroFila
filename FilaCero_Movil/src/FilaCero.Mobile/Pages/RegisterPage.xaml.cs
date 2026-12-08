@@ -42,6 +42,11 @@ public partial class RegisterPage : ContentPage
         base.OnAppearing();
         await _state.InitializeAsync();
         Draw();
+        if (_state.IsAuthenticated && Window is { } window && Application.Current is App app)
+        {
+            app.ShowHome(window);
+            await _state.RefreshAsync(_api);
+        }
     }
 
     private static bool Error(Label label, string? message)

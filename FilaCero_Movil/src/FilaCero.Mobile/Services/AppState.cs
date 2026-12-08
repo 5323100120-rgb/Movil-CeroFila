@@ -8,11 +8,13 @@ namespace FilaCero.Mobile.Services;
 /// <summary>Cliente exclusivamente para cuentas con rol usuario; no carga pantallas admin.</summary>
 public sealed class AppState(AppointmentReminders reminders)
 {
+    private const string SessionKey = "fc_mobile_session_v3";
     private const string TokenKey = "fc_mobile_api_token_v2";
     private const string UserKey = "fc_mobile_api_usuario_v2";
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly HashSet<Guid> _unavailableAppointments = [];
     private readonly SemaphoreSlim _loadGate = new(1, 1);
+    private Task? _initialization;
 
     public event EventHandler? Changed;
     public string ServerUrl { get; private set; } = "";
@@ -32,18 +34,42 @@ public sealed class AppState(AppointmentReminders reminders)
     public void SetNotice(string message) { Notice = message; Notify(); }
     public void SetConnection(string status) { ConnectionStatus = status; Notify(); }
 
-    public async Task InitializeAsync()
+    public Task InitializeAsync() => _initialization ??= RestoreSessionAsync();
+
+    private async Task RestoreSessionAsync()
     {
-        if (Ready) return;
         try
         {
             ServerUrl = ApiConfiguration.ResolveBaseUrl();
-            // Cada arranque en frío requiere iniciar sesión de nuevo.
-            // No cancelar recordatorios aquí: deben funcionar con la app cerrada.
-            SessionToken = null;
-            User = null;
-            SecureStorage.Default.Remove(TokenKey);
-            SecureStorage.Default.Remove(UserKey);
+            var stored = await SecureStorage.Default.GetAsync(SessionKey);
+            if (stored is not null)
+            {
+                var session = JsonSerializer.Deserialize<AutenticacionDto>(stored, Json);
+                if (session?.Usuario is { } user && IsRegularUser(user.Rol) &&
+                    !string.IsNullOrWhiteSpace(session.Token) && session.ExpiraEn > DateTimeOffset.UtcNow)
+                {
+                    SessionToken = session.Token;
+                    User = user;
+                }
+                else
+                {
+                    ClearStoredSession();
+                    Notice = "Tu sesión venció. Inicia sesión otra vez.";
+                }
+            }
+            else
+            {
+                // Las sesiones de versiones anteriores se validan con la API al abrir Inicio.
+                var token = await SecureStorage.Default.GetAsync(TokenKey);
+                var userJson = await SecureStorage.Default.GetAsync(UserKey);
+                if (!string.IsNullOrWhiteSpace(token) && userJson is not null &&
+                    JsonSerializer.Deserialize<UsuarioDto>(userJson, Json) is { } user &&
+                    IsRegularUser(user.Rol))
+                {
+                    SessionToken = token;
+                    User = user;
+                }
+            }
         }
         catch (Exception)
         {
@@ -59,8 +85,7 @@ public sealed class AppState(AppointmentReminders reminders)
         if (!IsRegularUser(auth.Usuario.Rol))
             throw new InvalidOperationException("Esta aplicación es exclusiva para usuarios comunes. Las cuentas de administrador deben ingresar desde la PWA.");
         await reminders.CancelAllAsync();
-        await SecureStorage.Default.SetAsync(TokenKey, auth.Token);
-        await SecureStorage.Default.SetAsync(UserKey, JsonSerializer.Serialize(auth.Usuario, Json));
+        await SecureStorage.Default.SetAsync(SessionKey, JsonSerializer.Serialize(auth, Json));
         SessionToken = auth.Token;
         User = auth.Usuario;
         Appointments = [];
@@ -69,18 +94,24 @@ public sealed class AppState(AppointmentReminders reminders)
         SetNotice("Sesión iniciada. Tus datos se consultan mediante la API pública.");
     }
 
-    public async Task SignOutAsync(string? message = null)
+    private static void ClearStoredSession()
     {
-        // No se dejan alarmas de citas privadas en el dispositivo al cerrar sesión.
-        try { await reminders.CancelAllAsync(); }
-        catch (Exception) { /* No impedir el cierre de sesión por un fallo de notificaciones. */ }
         SecureStorage.Default.Remove(TokenKey);
         SecureStorage.Default.Remove(UserKey);
+        SecureStorage.Default.Remove(SessionKey);
+    }
+
+    public async Task SignOutAsync(string? message = null)
+    {
+        ClearStoredSession();
         SessionToken = null;
         User = null;
         Appointments = [];
         _unavailableAppointments.Clear();
         SelectedAppointmentId = null;
+        // No se dejan alarmas de citas privadas en el dispositivo al cerrar sesión.
+        try { await reminders.CancelAllAsync(); }
+        catch (Exception) { /* No impedir el cierre de sesión por un fallo de notificaciones. */ }
         SetNotice(message ?? "Sesión cerrada correctamente.");
     }
 
@@ -135,16 +166,20 @@ public sealed class AppState(AppointmentReminders reminders)
                 if (!IsAuthenticated) return;
             }
             if (!IsAuthenticated) return;
+            var token = SessionToken;
             try
             {
                 var profile = await api.GetProfileAsync();
+                if (token != SessionToken) return;
                 if (!IsRegularUser(profile.Rol))
                 {
                     await SignOutAsync("Acceso administrativo exclusivo de la PWA.");
                     return;
                 }
+                var appointments = await api.GetMyAppointmentsAsync();
+                if (token != SessionToken) return;
                 User = new UsuarioDto(profile.Id, profile.Nombre, profile.Correo, profile.Rol);
-                Appointments = (await api.GetMyAppointmentsAsync()).Where(a => !_unavailableAppointments.Contains(a.Id)).ToList();
+                Appointments = appointments.Where(a => !_unavailableAppointments.Contains(a.Id)).ToList();
                 if (SelectedAppointmentId is null || !Appointments.Any(a => a.Id == SelectedAppointmentId))
                     SelectedAppointmentId = Appointments.FirstOrDefault()?.Id;
                 await SyncRemindersWithoutBlockingAsync();
@@ -152,7 +187,7 @@ public sealed class AppState(AppointmentReminders reminders)
             }
             catch (ApiException ex) when (ex.StatusCode == 401)
             {
-                if (IsAuthenticated) await SignOutAsync("Tu sesión venció. Inicia sesión otra vez.");
+                // La API ya cerró la sesión si el servidor rechazó el token actual.
             }
             catch (ApiException ex)
             {
@@ -177,8 +212,11 @@ public sealed class AppState(AppointmentReminders reminders)
         try
         {
         if (!IsAuthenticated) return;
+        var token = SessionToken;
         var previous = SelectedAppointmentId;
-        Appointments = (await api.GetMyAppointmentsAsync()).Where(a => !_unavailableAppointments.Contains(a.Id)).ToList();
+        var appointments = await api.GetMyAppointmentsAsync();
+        if (token != SessionToken) return;
+        Appointments = appointments.Where(a => !_unavailableAppointments.Contains(a.Id)).ToList();
         SelectedAppointmentId = Appointments.Any(a => a.Id == previous)
             ? previous : Appointments.FirstOrDefault()?.Id;
         await SyncRemindersWithoutBlockingAsync();

@@ -73,6 +73,8 @@
         </VerticalStackLayout>
       </Border>
       <Label x:Name="NoticeLabel" Style="{StaticResource SubText}"/>
+      <Button x:Name="LogoutButton" Text="Cerrar sesión" Style="{StaticResource DangerButton}"
+              Clicked="LogoutClicked"/>
       <Label Text="Prototipo académico · No usar datos reales de pacientes ni sustituir atención médica."
              Style="{StaticResource SubText}" HorizontalTextAlignment="Center"/>
     </VerticalStackLayout>

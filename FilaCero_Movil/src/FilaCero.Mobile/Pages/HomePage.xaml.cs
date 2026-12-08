@@ -52,4 +52,23 @@ public partial class HomePage : ContentPage
     {
         await Navigation.PushModalAsync(new NavigationPage(_settings));
     }
+
+    private async void LogoutClicked(object? sender, EventArgs e)
+    {
+        LogoutButton.IsEnabled = false;
+        try
+        {
+            if (await DisplayAlertAsync("Cerrar sesión", "¿Deseas salir de esta cuenta?", "Salir", "Cancelar")
+                && _state.IsAuthenticated)
+                await _state.SignOutAsync();
+        }
+        catch (Exception)
+        {
+            await DisplayAlertAsync("Cuenta", "No se pudo cerrar la sesión. Inténtalo nuevamente.", "Aceptar");
+        }
+        finally
+        {
+            LogoutButton.IsEnabled = true;
+        }
+    }
 }
