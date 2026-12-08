@@ -91,7 +91,8 @@ public partial class TriagePage : ContentPage
             await DisplayAlert("Triaje", "Selecciona una cita activa.", "Aceptar");
             return;
         }
-        var id = _eligible[index].Id;
+        var appointment = _eligible[index];
+        var id = appointment.Id;
         _saving = true;
         SendButton.IsEnabled = false;
         try
@@ -108,7 +109,9 @@ public partial class TriagePage : ContentPage
             await _api.SaveTriageAsync(id, request);
             await _state.RefreshAppointmentsAsync(_api);
             _state.SelectAppointment(id);
-            await DisplayAlert("Cuestionario guardado", "Se enviaron las respuestas a tu API y quedaron pendientes de revisión médica.", "Aceptar");
+            await SuccessPage.ShowAsync(Navigation, "Cuestionario de triaje guardado",
+                "Tus respuestas se enviaron para revisión médica.",
+                "Folio de la cita", appointment.Folio, "Listo");
         }
         catch (Exception ex) { await DisplayAlert("Triaje", ex.Message, "Aceptar"); }
         finally { _saving = false; Draw(); }

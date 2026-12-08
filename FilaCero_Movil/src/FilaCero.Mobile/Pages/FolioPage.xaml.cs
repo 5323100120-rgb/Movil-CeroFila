@@ -110,7 +110,9 @@ public partial class FolioPage : ContentPage
         try
         {
             if (await FolioImage.SaveAsync(selected.Folio))
-                await DisplayAlert("Imagen guardada", "Encuentra tu comprobante en la galería, álbum FilaCero.", "Aceptar");
+                await SuccessPage.ShowAsync(Navigation, "Código QR guardado",
+                    "Encuentra tu comprobante en la galería, en el álbum FilaCero.",
+                    "Folio del comprobante", selected.Folio, "Listo");
         }
         catch (Exception ex) { await DisplayAlert("No se pudo guardar", ex.Message, "Aceptar"); }
         finally

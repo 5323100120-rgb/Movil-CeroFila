@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             x:Class="FilaCero.Mobile.Pages.SuccessPage"
+             x:ClassModifier="internal"
+             ios:Page.ModalPresentationStyle="FullScreen"
+             BackgroundColor="{StaticResource Canvas}">
+  <ScrollView>
+    <Grid Padding="24">
+      <Border HorizontalOptions="Center" VerticalOptions="Center" MaximumWidthRequest="400"
+              BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource Line}"
+              StrokeShape="RoundRectangle 24" Padding="24">
+        <VerticalStackLayout Spacing="16">
+          <Border BackgroundColor="{StaticResource Mint}" StrokeThickness="0"
+                  WidthRequest="64" HeightRequest="64" StrokeShape="RoundRectangle 32"
+                  HorizontalOptions="Center" Padding="0"
+                  AutomationProperties.IsInAccessibleTree="False">
+            <Grid>
+              <Polyline Points="0,10 8,18 25,0" Stroke="{StaticResource Deep}"
+                        StrokeThickness="3" StrokeLineCap="Round" StrokeLineJoin="Round"
+                        HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Grid>
+          </Border>
+          <VerticalStackLayout Spacing="6">
+            <Label x:Name="Heading" Style="{StaticResource BigTitle}" FontSize="25"
+                   HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1"/>
+            <Label x:Name="Message" Style="{StaticResource SubText}" FontSize="15"
+                   HorizontalTextAlignment="Center"/>
+          </VerticalStackLayout>
+          <Border BackgroundColor="{StaticResource Mint}" StrokeThickness="0"
+                  StrokeShape="RoundRectangle 14" Padding="14">
+            <VerticalStackLayout Spacing="4">
+              <Label x:Name="DetailHeading" Style="{StaticResource FieldLabel}"
+                     TextColor="{StaticResource Deep}" HorizontalTextAlignment="Center"/>
+              <Label x:Name="Detail" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+          </Border>
+          <Label x:Name="Notice" Style="{StaticResource SubText}"
+                 HorizontalTextAlignment="Center" IsVisible="False"/>
+          <Button x:Name="ContinueButton" Margin="0,4,0,0" Clicked="ContinueClicked"/>
+        </VerticalStackLayout>
+      </Border>
+    </Grid>
+  </ScrollView>
+</ContentPage>

@@ -166,10 +166,11 @@ public partial class BookingPage : ContentPage
             if (_state.SessionToken != token) return;
             await _state.AddBookedAppointmentAsync(new CitaDto(booked.Id, branchId, branchName,
                 day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), time, "Agendada", DateTimeOffset.UtcNow, null));
-            var confirmation = "Tu cita quedó registrada. Ya puedes consultar su folio y código QR.";
-            if (booked.CorreoAceptado == false)
-                confirmation += "\nNo se pudo confirmar el envío del correo.";
-            await DisplayAlert("Cita confirmada", confirmation, "Aceptar");
+            var date = day.ToString("d 'de' MMMM 'de' yyyy", CultureInfo.GetCultureInfo("es-MX"));
+            await SuccessPage.ShowAsync(Navigation, "Cita confirmada",
+                "Consulta tu folio y código QR en Mis citas.",
+                branchName, $"{date} · {time} h", "Ir a mis citas",
+                booked.CorreoAceptado == false ? "No se pudo confirmar el envío del correo." : null);
             await LoadSlotsAsync();
             (Shell.Current as MainTabsPage)?.GoTo("citas");
         }

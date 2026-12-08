@@ -83,7 +83,7 @@ public partial class TicketPage : ContentPage
             if (cita.SePuedeCancelar)
             {
                 var cancel = new Button { Text = "Cancelar esta cita", Style = (Style)Application.Current!.Resources["DangerButton"], HeightRequest = 40 };
-                cancel.Clicked += async (_, _) => await CancelAsync(cita.Id);
+                cancel.Clicked += async (_, _) => await CancelAsync(cita);
                 content.Children.Add(cancel);
             }
             AppointmentsContainer.Children.Add(new Border
@@ -96,14 +96,17 @@ public partial class TicketPage : ContentPage
         }
     }
 
-    private async Task CancelAsync(Guid id)
+    private async Task CancelAsync(CitaDto appointment)
     {
         if (!await DisplayAlert("Cancelar cita", "¿Seguro que deseas cancelar? El horario quedará libre.", "Cancelar cita", "Conservar")) return;
+        var id = appointment.Id;
         try
         {
             await _api.CancelAsync(id);
             await _state.RefreshAppointmentsAsync(_api);
-            await DisplayAlert("Cita cancelada", "Se actualizó la cita en PostgreSQL.", "Aceptar");
+            await SuccessPage.ShowAsync(Navigation, "Cita cancelada",
+                "El horario de tu cita quedó disponible.",
+                "Folio de la cita cancelada", appointment.Folio, "Listo");
         }
         catch (ApiException ex) when (ex.StatusCode == 404 ||
             ((ex.StatusCode == 400 || ex.StatusCode == 409) &&
