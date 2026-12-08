@@ -56,6 +56,13 @@ public partial class BookingPage : ContentPage
         if (index < 0 && _state.Branches.Count > 0) index = 0;
         BranchPicker.SelectedIndex = index;
         _branchId = index >= 0 ? _state.Branches[index].Id : null;
+        if (previous != _branchId)
+        {
+            ++_slotRequestVersion;
+            _slots = [];
+            _selectedTime = null;
+            _loadingSlots = false;
+        }
         _settingBranch = false;
         BranchDescription.Text = index >= 0
             ? $"{_state.Branches[index].Ubicacion}  ·  {_state.Branches[index].Descripcion}"
@@ -84,7 +91,8 @@ public partial class BookingPage : ContentPage
             SlotsContainer.Children.Add(button);
         }
         BookButton.IsEnabled = !_booking && !_loadingSlots && _state.IsAuthenticated &&
-            !string.IsNullOrWhiteSpace(_branchId) && !string.IsNullOrWhiteSpace(_selectedTime);
+            !string.IsNullOrWhiteSpace(_branchId) && _selectedTime is { } time && _slots.Contains(time) &&
+            BookingDate.Date is { } day && day.Date >= DateTime.Today;
     }
 
     private async void OnBranchChanged(object sender, EventArgs e)
@@ -104,15 +112,20 @@ public partial class BookingPage : ContentPage
         var version = ++_slotRequestVersion;
         _slots = [];
         _selectedTime = null;
-        if (string.IsNullOrWhiteSpace(_branchId)) { RenderSlots(); return; }
+        var branchId = _branchId;
+        if (string.IsNullOrWhiteSpace(branchId) || BookingDate.Date is not { } day || day.Date < DateTime.Today)
+        {
+            _loadingSlots = false;
+            RenderSlots();
+            return;
+        }
         _loadingSlots = true;
         RenderSlots();
         try
         {
-            var day = BookingDate.Date ?? DateTime.Today;
-            var response = await _api.GetAvailabilityAsync(_branchId, day);
+            var response = await _api.GetAvailabilityAsync(branchId, day);
             if (version == _slotRequestVersion)
-                _slots = response.Horarios ?? [];
+                _slots = response.Horarios?.Where(FilaCeroApi.IsValidTime).ToList() ?? [];
         }
         catch (Exception ex)
         {
@@ -134,15 +147,20 @@ public partial class BookingPage : ContentPage
 
     private async void BookClicked(object sender, EventArgs e)
     {
-        if (_booking || string.IsNullOrWhiteSpace(_branchId) || string.IsNullOrWhiteSpace(_selectedTime)) return;
+        var branchId = _branchId;
+        var time = _selectedTime;
+        if (_booking || _loadingSlots || !_state.IsAuthenticated) return;
+        if (string.IsNullOrWhiteSpace(branchId) || time is null || !_slots.Contains(time) ||
+            BookingDate.Date is not { } day || day.Date < DateTime.Today)
+        {
+            await DisplayAlert("Datos de la cita", "Selecciona una sucursal, una fecha vigente y un horario disponible.", "Aceptar");
+            return;
+        }
         _booking = true;
         BookButton.IsEnabled = false;
         try
         {
-            var day = BookingDate.Date ?? DateTime.Today;
-            var branchId = _branchId;
             var branchName = _state.Branches.FirstOrDefault(b => b.Id == branchId)?.Nombre ?? branchId;
-            var time = _selectedTime;
             var token = _state.SessionToken;
             var booked = await _api.BookAsync(branchId, day, time);
             if (_state.SessionToken != token) return;

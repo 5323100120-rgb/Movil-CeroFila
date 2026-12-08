@@ -94,7 +94,7 @@ public partial class RegisterPage : ContentPage
     {
         var email = (EmailEntry.Text ?? "").Trim();
         var password = PasswordEntry.Text ?? "";
-        bool valid = Error(EmailError, Regex.IsMatch(email, @"^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$") ? null : "Escribe un correo electrónico válido.");
+        bool valid = Error(EmailError, email.Length <= 150 && Regex.IsMatch(email, @"^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$") ? null : "Escribe un correo electrónico válido (máximo 150 caracteres).");
         string? passwordError = string.IsNullOrWhiteSpace(password) ? "Escribe tu contraseña." : null;
         if (_registerMode)
         {

@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using FilaCero.Mobile.Services;
 using QRCoder;
 
@@ -68,6 +69,13 @@ public partial class FolioPage : ContentPage
     private void SearchClicked(object sender, EventArgs e)
     {
         var query = (FolioEntry.Text ?? "").Trim().ToUpperInvariant();
+        if (!Regex.IsMatch(query, @"^FC-[0-9A-F]{8}$"))
+        {
+            FolioCard.IsVisible = false;
+            EmptyLabel.IsVisible = true;
+            EmptyLabel.Text = "Escribe un folio con el formato FC-82D6C0D9.";
+            return;
+        }
         var appointment = _state.Appointments.FirstOrDefault(a => a.Folio == query);
         if (appointment is null)
         {

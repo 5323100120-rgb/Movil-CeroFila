@@ -8,6 +8,7 @@ public partial class TriagePage : ContentPage
     private readonly FilaCeroApi _api;
     private List<CitaDto> _eligible = [];
     private bool _selecting;
+    private bool _saving;
     private Guid? _lastFormId;
 
     public TriagePage(AppState state, FilaCeroApi api)
@@ -40,7 +41,7 @@ public partial class TriagePage : ContentPage
         AppointmentPicker.SelectedIndex = currentIndex;
         _selecting = false;
         var selected = currentIndex >= 0 ? _eligible[currentIndex] : null;
-        SendButton.IsEnabled = selected is not null && _state.IsAuthenticated ;
+        SendButton.IsEnabled = !_saving && selected is not null && _state.IsAuthenticated;
         TriageResult.Text = selected is null ? "Primero agenda una cita activa." :
             selected.Triaje is null ? "Cuestionario pendiente para esta cita." :
             selected.Triaje.Revisado ? "Cuestionario recibido y revisado por personal autorizado." :
@@ -83,17 +84,25 @@ public partial class TriagePage : ContentPage
 
     private async void SaveClicked(object sender, EventArgs e)
     {
+        if (_saving || !_state.IsAuthenticated) return;
         var index = AppointmentPicker.SelectedIndex;
-        if (index < 0 || index >= _eligible.Count) return;
+        if (index < 0 || index >= _eligible.Count || !_eligible[index].SePuedeCancelar)
+        {
+            await DisplayAlert("Triaje", "Selecciona una cita activa.", "Aceptar");
+            return;
+        }
         var id = _eligible[index].Id;
+        _saving = true;
         SendButton.IsEnabled = false;
         try
         {
+            var description = Description.Text?.Trim();
             var request = new TriajeRequest(
                 ChestPain.IsToggled, Breathing.IsToggled, Unconscious.IsToggled,
                 Fever.IsToggled, SeverePain.IsToggled, Dizziness.IsToggled,
                 ParsePressure(Systolic.Text, 40, 300, "Presión sistólica"),
-                ParsePressure(Diastolic.Text, 20, 200, "Presión diastólica"), Description.Text?.Trim());
+                ParsePressure(Diastolic.Text, 20, 200, "Presión diastólica"),
+                string.IsNullOrEmpty(description) ? null : description);
             if (request.Descripcion?.Length > 400)
                 throw new ArgumentException("La descripción no debe exceder 400 caracteres.");
             await _api.SaveTriageAsync(id, request);
@@ -102,7 +111,7 @@ public partial class TriagePage : ContentPage
             await DisplayAlert("Cuestionario guardado", "Se enviaron las respuestas a tu API y quedaron pendientes de revisión médica.", "Aceptar");
         }
         catch (Exception ex) { await DisplayAlert("Triaje", ex.Message, "Aceptar"); }
-        finally { Draw(); }
+        finally { _saving = false; Draw(); }
     }
     private void OpenAppointments(object sender, EventArgs e) => (Shell.Current as MainTabsPage)?.GoTo("citas");
 }

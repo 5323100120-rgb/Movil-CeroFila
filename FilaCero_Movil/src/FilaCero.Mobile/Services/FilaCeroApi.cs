@@ -1,7 +1,9 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace FilaCero.Mobile.Services;
 
@@ -13,7 +15,10 @@ public sealed class ApiException(int statusCode, string message) : Exception(mes
 public sealed class FilaCeroApi(AppState state)
 {
     private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(18) };
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
 
     private async Task<T> RequestAsync<T>(HttpMethod method, string endpoint,
         object? body = null, bool authenticated = true, CancellationToken ct = default)
@@ -27,7 +32,7 @@ public sealed class FilaCeroApi(AppState state)
         var requestToken = state.SessionToken;
         if (authenticated)
         {
-            if (string.IsNullOrWhiteSpace(state.SessionToken))
+            if (string.IsNullOrWhiteSpace(requestToken))
                 throw new ApiException(401, "Inicia sesión para continuar.");
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", requestToken);
         }
@@ -91,31 +96,60 @@ public sealed class FilaCeroApi(AppState state)
 
     public Task<SaludDto> HealthAsync() => RequestAsync<SaludDto>(HttpMethod.Get, "api/salud", authenticated: false);
 
-    public Task<UsuarioDto> RegisterAsync(string nombre, string correo, string? telefono, string contrasena) =>
-        RequestAsync<UsuarioDto>(HttpMethod.Post, "api/auth/registro",
+    public Task<UsuarioDto> RegisterAsync(string nombre, string correo, string? telefono, string contrasena)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(nombre);
+        ArgumentException.ThrowIfNullOrWhiteSpace(correo);
+        ArgumentException.ThrowIfNullOrWhiteSpace(contrasena);
+        return RequestAsync<UsuarioDto>(HttpMethod.Post, "api/auth/registro",
             new { nombreCompleto = nombre.Trim(), correo = correo.Trim(), telefono = string.IsNullOrWhiteSpace(telefono) ? null : telefono.Trim(), contrasena }, false);
+    }
 
-    public Task<AutenticacionDto> LoginAsync(string correo, string contrasena) =>
-        RequestAsync<AutenticacionDto>(HttpMethod.Post, "api/auth/login",
+    public Task<AutenticacionDto> LoginAsync(string correo, string contrasena)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(correo);
+        ArgumentException.ThrowIfNullOrWhiteSpace(contrasena);
+        return RequestAsync<AutenticacionDto>(HttpMethod.Post, "api/auth/login",
             new { correo = correo.Trim(), contrasena }, false);
+    }
 
     public Task<PerfilDto> GetProfileAsync() => RequestAsync<PerfilDto>(HttpMethod.Get, "api/auth/yo");
     public Task<List<SucursalDto>> GetBranchesAsync() => RequestAsync<List<SucursalDto>>(HttpMethod.Get, "api/sucursales", authenticated: false);
 
-    public Task<DisponibilidadDto> GetAvailabilityAsync(string sucursalId, DateTime fecha) =>
-        RequestAsync<DisponibilidadDto>(HttpMethod.Get,
-            $"api/sucursales/{Uri.EscapeDataString(sucursalId)}/disponibilidad?fecha={fecha:yyyy-MM-dd}", authenticated: false);
+    public Task<DisponibilidadDto> GetAvailabilityAsync(string sucursalId, DateTime fecha)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sucursalId);
+        return RequestAsync<DisponibilidadDto>(HttpMethod.Get,
+            $"api/sucursales/{Uri.EscapeDataString(sucursalId)}/disponibilidad?fecha={fecha.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}", authenticated: false);
+    }
 
     public Task<List<CitaDto>> GetMyAppointmentsAsync() => RequestAsync<List<CitaDto>>(HttpMethod.Get, "api/citas/mias");
 
-    public Task<NuevaCitaDto> BookAsync(string sucursalId, DateTime fecha, string hora) =>
-        RequestAsync<NuevaCitaDto>(HttpMethod.Post, "api/citas",
-            new { sucursalId, fecha = fecha.ToString("yyyy-MM-dd"), hora });
+    public Task<NuevaCitaDto> BookAsync(string sucursalId, DateTime fecha, string hora)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sucursalId);
+        if (!IsValidTime(hora))
+            throw new ArgumentException("Selecciona un horario válido.", nameof(hora));
+        if (fecha.Date < DateTime.Today)
+            throw new ArgumentException("Selecciona una fecha vigente.", nameof(fecha));
+        return RequestAsync<NuevaCitaDto>(HttpMethod.Post, "api/citas",
+            new { sucursalId, fecha = fecha.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), hora });
+    }
 
-    public Task<RespuestaMensajeDto> CancelAsync(Guid id) =>
-        RequestAsync<RespuestaMensajeDto>(HttpMethod.Patch, $"api/citas/{id}/cancelar");
+    internal static bool IsValidTime(string? time) =>
+        TimeOnly.TryParse(time, CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 
-    public Task<RespuestaMensajeDto> SaveTriageAsync(Guid id, TriajeRequest input) =>
-        RequestAsync<RespuestaMensajeDto>(HttpMethod.Put, $"api/citas/{id}/triaje", input);
+    public Task<RespuestaMensajeDto> CancelAsync(Guid id)
+    {
+        if (id == Guid.Empty) throw new ArgumentException("Selecciona una cita válida.", nameof(id));
+        return RequestAsync<RespuestaMensajeDto>(HttpMethod.Patch, $"api/citas/{id}/cancelar");
+    }
+
+    public Task<RespuestaMensajeDto> SaveTriageAsync(Guid id, TriajeRequest input)
+    {
+        if (id == Guid.Empty) throw new ArgumentException("Selecciona una cita válida.", nameof(id));
+        ArgumentNullException.ThrowIfNull(input);
+        return RequestAsync<RespuestaMensajeDto>(HttpMethod.Put, $"api/citas/{id}/triaje", input);
+    }
 
 }
