@@ -102,20 +102,18 @@ public partial class TicketPage : ContentPage
         var id = appointment.Id;
         try
         {
-            await _api.CancelAsync(id);
-            await _state.RefreshAppointmentsAsync(_api);
+            await _state.CancelAppointmentAsync(_api, id);
+            try { await _state.RefreshAppointmentsAsync(_api); }
+            catch (ApiException refreshError) { _state.SetNotice(refreshError.Message); }
             await SuccessPage.ShowAsync(Navigation, "Cita cancelada",
                 "El horario de tu cita quedó disponible.",
                 "Folio de la cita cancelada", appointment.Folio, "Listo");
         }
-        catch (ApiException ex) when (ex.StatusCode == 404 ||
-            ((ex.StatusCode == 400 || ex.StatusCode == 409) &&
-             ex.Message.Contains("No existe una cita agendada tuya", StringComparison.OrdinalIgnoreCase)))
+        catch (ApiException ex) when (AppState.IsAppointmentUnavailable(ex))
         {
-            await _state.RemoveUnavailableAppointmentAsync(id);
             try { await _state.RefreshAppointmentsAsync(_api); }
             catch (Exception refreshError) { _state.SetNotice(refreshError.Message); }
-            await DisplayAlert("Cita no disponible", "La cita ya no está disponible para cancelar. Se retiró de tu lista durante esta sesión.", "Aceptar");
+            await DisplayAlert("Cita no disponible", "La cita ya no está disponible para cancelar. Se retiró de tu lista.", "Aceptar");
         }
         catch (Exception ex) { await DisplayAlert("No se pudo cancelar", ex.Message, "Aceptar"); }
     }

@@ -20,6 +20,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<INotificationScheduler, IosReminderScheduler>();
 #endif
         builder.Services.AddSingleton<AppointmentReminders>();
+        builder.Services.AddSingleton<ISessionStorage, MauiSessionStorage>();
         builder.Services.AddSingleton<AppState>();
         builder.Services.AddSingleton<FilaCeroApi>();
         builder.Services.AddSingleton<MainTabsPage>();

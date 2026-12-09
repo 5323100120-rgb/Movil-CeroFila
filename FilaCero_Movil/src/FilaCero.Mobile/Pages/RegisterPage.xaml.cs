@@ -1,6 +1,4 @@
-using System.Text;
-using System.Text.RegularExpressions;
-using FilaCero.Mobile.Services;
+﻿using FilaCero.Mobile.Services;
 
 namespace FilaCero.Mobile.Pages;
 
@@ -97,22 +95,11 @@ public partial class RegisterPage : ContentPage
 
     private bool Validate()
     {
-        var email = (EmailEntry.Text ?? "").Trim();
-        var password = PasswordEntry.Text ?? "";
-        bool valid = Error(EmailError, email.Length <= 150 && Regex.IsMatch(email, @"^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$") ? null : "Escribe un correo electrónico válido (máximo 150 caracteres).");
-        string? passwordError = string.IsNullOrWhiteSpace(password) ? "Escribe tu contraseña." : null;
-        if (_registerMode)
-        {
-            var name = (NameEntry.Text ?? "").Trim();
-            var phone = (PhoneEntry.Text ?? "").Trim();
-            valid &= Error(NameError, name.Length >= 3 && name.Length <= 100 && Regex.IsMatch(name, @"^[\p{L}\p{M}]+(?:[ '\-’][\p{L}\p{M}]+)*$") ? null : "Escribe tu nombre completo, sin números ni símbolos no válidos.");
-            valid &= Error(PhoneError, phone.Length == 0 || Regex.IsMatch(phone, @"^[0-9]{10}$") ? null : "El teléfono debe tener exactamente 10 dígitos.");
-            if (passwordError is null && (password.Length < 8 || Encoding.UTF8.GetByteCount(password) > 72 || !password.Any(char.IsLetter) || !password.Any(char.IsDigit)))
-                passwordError = "Usa al menos 8 caracteres, una letra y un número (máximo 72 bytes).";
-            valid &= Error(ConfirmError, !string.IsNullOrEmpty(ConfirmEntry.Text) && password == ConfirmEntry.Text ? null : "Las contraseñas deben coincidir.");
-        }
-        valid &= Error(PasswordError, passwordError);
-        return valid;
+        return Error(EmailError, AuthFormRules.Email(EmailEntry.Text))
+            & Error(PasswordError, AuthFormRules.Password(PasswordEntry.Text, _registerMode))
+            & Error(NameError, _registerMode ? AuthFormRules.Name(NameEntry.Text) : null)
+            & Error(PhoneError, _registerMode ? AuthFormRules.Phone(PhoneEntry.Text) : null)
+            & Error(ConfirmError, _registerMode ? AuthFormRules.Confirmation(PasswordEntry.Text, ConfirmEntry.Text) : null);
     }
 
     private async void SubmitClicked(object sender, EventArgs e)
@@ -145,3 +132,4 @@ public partial class RegisterPage : ContentPage
         finally { _busy = false; Draw(); }
     }
 }
+

@@ -41,7 +41,7 @@ public sealed class AppointmentReminders(INotificationScheduler scheduler)
         if (!await scheduler.HasPermissionAsync())
         {
             Status = "Activa los permisos de notificaciones para recibir recordatorios.";
-            // No borres la programación si se revocó temporalmente el permiso.
+            await scheduler.CancelAllAsync();
             return;
         }
         var now = DateTimeOffset.UtcNow;

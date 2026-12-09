@@ -41,9 +41,7 @@ public partial class SettingsPage : ContentPage
         AllowReminderButton.IsEnabled = false;
         try
         {
-            bool granted = await _reminders.RequestPermissionAsync();
-            if (granted && _state.IsAuthenticated)
-                await _reminders.SyncAsync(_state.Appointments);
+            bool granted = await _state.TryEnableRemindersAsync();
 #if ANDROID
             if (granted && !AndroidReminderScheduler.CanScheduleExactly)
             {

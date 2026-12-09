@@ -6,6 +6,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilaCero.Domain", "src\Fila
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilaCero.Mobile", "src\FilaCero.Mobile\FilaCero.Mobile.csproj", "{8F53C3F5-6A97-4383-A76B-0DB4DFE77ABD}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilaCero.Tests", "tests\FilaCero.Tests\FilaCero.Tests.csproj", "{94EE558A-500B-4260-AE6E-8B9274B35B6F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,8 +24,15 @@ Global
 		{8F53C3F5-6A97-4383-A76B-0DB4DFE77ABD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F53C3F5-6A97-4383-A76B-0DB4DFE77ABD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8F53C3F5-6A97-4383-A76B-0DB4DFE77ABD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94EE558A-500B-4260-AE6E-8B9274B35B6F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94EE558A-500B-4260-AE6E-8B9274B35B6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94EE558A-500B-4260-AE6E-8B9274B35B6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94EE558A-500B-4260-AE6E-8B9274B35B6F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{94EE558A-500B-4260-AE6E-8B9274B35B6F} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

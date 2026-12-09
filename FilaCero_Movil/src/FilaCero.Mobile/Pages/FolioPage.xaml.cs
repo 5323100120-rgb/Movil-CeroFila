@@ -11,6 +11,8 @@ public partial class FolioPage : ContentPage
     private string? _renderedFolio;
     private bool _changingPicker;
     private bool _downloading;
+    private CitaDto? CurrentFolio => _state.FolioAppointments.FirstOrDefault(a => a.Id == _state.SelectedAppointmentId)
+        ?? _state.FolioAppointments.FirstOrDefault();
 
     public FolioPage(AppState state, FilaCeroApi api)
     {
@@ -35,10 +37,11 @@ public partial class FolioPage : ContentPage
     private void Draw()
     {
         _changingPicker = true;
-        FolioPicker.ItemsSource = _state.Appointments.Select(a => a.Folio + " · " + a.SucursalNombre).ToList();
-        FolioPicker.SelectedIndex = _state.Appointments.FindIndex(a => a.Id == _state.SelectedAppointmentId);
+        var folios = _state.FolioAppointments.ToList();
+        var selected = CurrentFolio;
+        FolioPicker.ItemsSource = folios.Select(a => a.Folio + " · " + a.SucursalNombre).ToList();
+        FolioPicker.SelectedIndex = folios.FindIndex(a => a.Id == selected?.Id);
         _changingPicker = false;
-        var selected = _state.SelectedAppointment;
         FolioCard.IsVisible = selected is not null ;
         EmptyLabel.IsVisible = selected is null;
         if (selected is null)
@@ -54,7 +57,7 @@ public partial class FolioPage : ContentPage
         StatusLabel.Text = selected.EstadoRegistro;
         BranchLabel.Text = selected.SucursalNombre;
         DateLabel.Text = selected.FechaBonita + " · " + selected.HoraCorta + " h";
-        CancelledWarning.IsVisible = selected.EstadoRegistro == "Cancelada";
+        CancelledWarning.IsVisible = selected.IsCancelled;
         if (_renderedFolio != selected.Folio)
         {
             // Mismo contenido que la PWA: QR del texto "FC-XXXXXXXX" (no contiene PII).
@@ -76,7 +79,7 @@ public partial class FolioPage : ContentPage
             EmptyLabel.Text = "Escribe un folio con el formato FC-82D6C0D9.";
             return;
         }
-        var appointment = _state.Appointments.FirstOrDefault(a => a.Folio == query);
+        var appointment = _state.FolioAppointments.FirstOrDefault(a => a.Folio == query);
         if (appointment is null)
         {
             FolioCard.IsVisible = false;
@@ -85,20 +88,22 @@ public partial class FolioPage : ContentPage
             return;
         }
         _state.SelectAppointment(appointment.Id);
+        Draw();
     }
 
     private void FolioPickerChanged(object sender, EventArgs e)
     {
         if (_changingPicker) return;
         int index = FolioPicker.SelectedIndex;
-        if (index >= 0 && index < _state.Appointments.Count)
-            _state.SelectAppointment(_state.Appointments[index].Id);
+        var folios = _state.FolioAppointments;
+        if (index >= 0 && index < folios.Count)
+            _state.SelectAppointment(folios[index].Id);
     }
     private async void DownloadClicked(object sender, EventArgs e)
     {
-        var selected = _state.SelectedAppointment;
+        var selected = CurrentFolio;
         if (_downloading || !_state.IsAuthenticated || selected is null || !FolioCard.IsVisible) return;
-        if (selected.EstadoRegistro == "Cancelada")
+        if (selected.IsCancelled)
         {
             await DisplayAlert("Cita cancelada", "No puedes descargar un comprobante de una cita cancelada.", "Aceptar");
             return;

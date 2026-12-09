@@ -12,9 +12,24 @@ public sealed class ApiException(int statusCode, string message) : Exception(mes
     public int StatusCode { get; } = statusCode;
 }
 
-public sealed class FilaCeroApi(AppState state)
+public sealed class FilaCeroApi
 {
-    private static readonly HttpClient Client = new() { Timeout = TimeSpan.FromSeconds(18) };
+    private static readonly HttpClient Client = new(new HttpClientHandler { AllowAutoRedirect = false })
+    {
+        Timeout = TimeSpan.FromSeconds(18)
+    };
+    private readonly AppState state;
+    private readonly HttpClient client;
+    private readonly Uri? testOrigin;
+
+    public FilaCeroApi(AppState state) : this(state, Client) { }
+
+    internal FilaCeroApi(AppState state, HttpClient client, Uri? testOrigin = null)
+    {
+        this.state = state;
+        this.client = client;
+        this.testOrigin = testOrigin;
+    }
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
@@ -26,20 +41,20 @@ public sealed class FilaCeroApi(AppState state)
         if (string.IsNullOrWhiteSpace(state.ServerUrl))
             throw new ApiException(0, "Debes publicar FilaCero.Api en internet y colocar su URL HTTPS en ApiConfiguration.ProductionApiUrl.");
 
-        using var req = new HttpRequestMessage(method, state.ServerUrl.TrimEnd('/') + "/" + endpoint.TrimStart('/'));
+        using var req = new HttpRequestMessage(method, new Uri(testOrigin ?? new Uri(state.ServerUrl), endpoint));
         req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         if (body is not null) req.Content = JsonContent.Create(body, options: Json);
         var requestToken = state.SessionToken;
         if (authenticated)
         {
-            if (string.IsNullOrWhiteSpace(requestToken))
+            if (!state.IsAuthenticated || string.IsNullOrWhiteSpace(requestToken))
                 throw new ApiException(401, "Inicia sesión para continuar.");
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", requestToken);
         }
 
         try
         {
-            using var response = await Client.SendAsync(req, ct);
+            using var response = await client.SendAsync(req, ct);
             string payload = await response.Content.ReadAsStringAsync(ct);
             if (!response.IsSuccessStatusCode)
             {
@@ -48,6 +63,7 @@ public sealed class FilaCeroApi(AppState state)
                 {
                     using var doc = JsonDocument.Parse(payload);
                     var root = doc.RootElement;
+                    if (root.ValueKind != JsonValueKind.Object) throw new JsonException();
                     if (root.TryGetProperty("mensaje", out var mensaje) && mensaje.ValueKind == JsonValueKind.String)
                         message = mensaje.GetString() ?? message;
                     else if (root.TryGetProperty("title", out var title) && title.ValueKind == JsonValueKind.String)
@@ -72,8 +88,10 @@ public sealed class FilaCeroApi(AppState state)
                     message = "La API tuvo un problema interno. Revisa la consola de FilaCero.Api.";
                 throw new ApiException((int)response.StatusCode, message);
             }
-            if (authenticated && requestToken != state.SessionToken)
+            if (authenticated && (requestToken != state.SessionToken || !state.IsAuthenticated))
                 throw new ApiException(401, "La sesión cambió durante la solicitud.");
+            if (response.StatusCode == HttpStatusCode.NoContent && typeof(T) == typeof(RespuestaMensajeDto))
+                return (T)(object)new RespuestaMensajeDto(null);
             try
             {
                 return JsonSerializer.Deserialize<T>(payload, Json)

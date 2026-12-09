@@ -1,7 +1,9 @@
-using QRCoder;
+﻿using QRCoder;
 using SkiaSharp;
+#if ANDROID || IOS
 using Microsoft.Maui.ApplicationModel.DataTransfer;
 using Microsoft.Maui.Storage;
+#endif
 
 namespace FilaCero.Mobile.Services;
 
@@ -55,6 +57,7 @@ internal static class FolioImage
         return data.ToArray();
     }
 
+#if ANDROID || IOS
     public static async Task<bool> SaveAsync(string folio)
     {
         var bytes = await Task.Run(() => Create(folio));
@@ -87,4 +90,6 @@ internal static class FolioImage
         await Share.Default.RequestAsync(new ShareFileRequest { Title = "Guardar comprobante de cita", File = new ShareFile(path, "image/png") });
         return false;
     }
+#endif
 }
+

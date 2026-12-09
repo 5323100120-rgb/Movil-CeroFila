@@ -30,11 +30,13 @@ public sealed record CitaDto(
     DateTimeOffset CreadaEn, TriajeDto? Triaje)
 {
     [JsonIgnore] public string Folio => $"FC-{Id.ToString("N")[..8].ToUpperInvariant()}";
-    [JsonIgnore] public string HoraCorta => Hora.Length >= 5 ? Hora[..5] : Hora;
+    [JsonIgnore] public string HoraCorta => Hora is { Length: >= 5 } ? Hora[..5] : Hora ?? "";
     [JsonIgnore] public string FechaBonita => DateTime.TryParse(Fecha, out var dt) ? dt.ToString("dd/MM/yyyy") : Fecha;
     [JsonIgnore] public bool EstaVigente => DateTime.TryParse($"{Fecha}T{Hora}",
         System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var fechaHora)
-        && fechaHora >= DateTime.Now;
-    [JsonIgnore] public bool SePuedeCancelar => EstadoRegistro == "Agendada" && EstaVigente;
-    [JsonIgnore] public bool EsActiva => EstadoRegistro == "EnProceso" || SePuedeCancelar;
+        && new DateTimeOffset(fechaHora, TimeSpan.FromHours(-7)) >= DateTimeOffset.UtcNow;
+    [JsonIgnore] public bool IsCancelled => string.Equals(EstadoRegistro, "Cancelada", StringComparison.OrdinalIgnoreCase);
+    [JsonIgnore] public bool IsUnavailable => string.Equals(EstadoRegistro, "Eliminada", StringComparison.OrdinalIgnoreCase);
+    [JsonIgnore] public bool SePuedeCancelar => string.Equals(EstadoRegistro, "Agendada", StringComparison.OrdinalIgnoreCase) && EstaVigente;
+    [JsonIgnore] public bool EsActiva => string.Equals(EstadoRegistro, "EnProceso", StringComparison.OrdinalIgnoreCase) || SePuedeCancelar;
 }
